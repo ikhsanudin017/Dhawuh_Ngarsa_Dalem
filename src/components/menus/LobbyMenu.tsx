@@ -4,7 +4,11 @@ import { AVATAR_OPTIONS, VEHICLE_OPTIONS } from '../../data/avatars';
 import { MATERIAL_CARDS } from '../../data/materials';
 import { useGameStore } from '../../store/useGameStore';
 
-export const LobbyMenu: React.FC = () => {
+interface LobbyMenuProps {
+  onStartJourney: () => void;
+}
+
+export const LobbyMenu: React.FC<LobbyMenuProps> = ({ onStartJourney }) => {
   const {
     selectedAvatarId, selectedVehicle, visitedPoints, setSelectedAvatarId,
     setSelectedVehicle, setScreen, openMaterialFromLobby,
@@ -23,7 +27,7 @@ export const LobbyMenu: React.FC = () => {
           <h1 id="lobby-title">Dhawuh<br /><em>Ngarsa Dalem</em></h1>
           <p>Jelajahi Sumbu Filosofi, temukan tujuh titik belajar, dan pecahkan tantangan matematika sepanjang perjalanan.</p>
           <div className="lobby-actions">
-            <button className="lobby-primary" onClick={() => setScreen('game3d')}><Play size={18} fill="currentColor" /> Mulai Perjalanan <ArrowRight size={17} /></button>
+            <button className="lobby-primary" onClick={onStartJourney}><Play size={18} fill="currentColor" /> Mulai Perjalanan <ArrowRight size={17} /></button>
             <button className="lobby-text-button" onClick={() => setScreen('how-to-play')}>Cara bermain <ArrowRight size={16} /></button>
           </div>
           <div className="lobby-progress"><span className="lobby-progress-line"><span style={{ width: `${visitedPoints.length / 7 * 100}%` }} /></span><span>{visitedPoints.length} dari 7 titik dijelajahi</span></div>

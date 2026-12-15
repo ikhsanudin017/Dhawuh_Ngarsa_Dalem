@@ -100,6 +100,9 @@ export const HowToPlayScreen: React.FC<{ onBack: () => void; onStart3D: () => vo
         Siap! Mulai Petualangan 3D Sekarang
       </button>
     </div>
+    <p className="text-center text-xs text-sogan/70">
+      Musik perjalanan: <a className="underline" href="https://commons.wikimedia.org/wiki/File:Gamelan_angka_1_Kraton_Ngayogyakarta.ogg" target="_blank" rel="noopener noreferrer">RTB45, Gamelan angka 1 Kraton Ngayogyakarta</a> (<a className="underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).
+    </p>
   </ScreenWrapper>
 );
 

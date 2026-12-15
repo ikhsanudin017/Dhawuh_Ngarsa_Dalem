@@ -9,6 +9,8 @@ import {
   ChevronRight,
   Navigation,
   ClipboardList,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import { MATERIAL_CARDS } from '../../data/materials';
 import { VEHICLE_OPTIONS, VehicleType } from '../../data/avatars';
@@ -20,6 +22,8 @@ interface GameHUDProps {
   visitedPoints: number[];
   selectedVehicle: VehicleType;
   dpadRef: React.MutableRefObject<DPadState>;
+  musicEnabled: boolean;
+  onToggleMusic: () => void;
   onGoLobby: () => void;
   onOpenMaterialList: () => void;
   onOpenVehicleModal: () => void;
@@ -32,6 +36,8 @@ export const GameHUD: React.FC<GameHUDProps> = ({
   visitedPoints,
   selectedVehicle,
   dpadRef,
+  musicEnabled,
+  onToggleMusic,
   onGoLobby,
   onOpenMaterialList,
   onOpenVehicleModal,
@@ -59,18 +65,34 @@ export const GameHUD: React.FC<GameHUDProps> = ({
   const currentVehicle =
     VEHICLE_OPTIONS.find((v) => v.id === selectedVehicle) || VEHICLE_OPTIONS[0];
 
+  React.useEffect(() => {
+    const releaseControls = () => {
+      dpadRef.current = { up: false, down: false, left: false, right: false };
+    };
+    window.addEventListener('blur', releaseControls);
+    return () => {
+      window.removeEventListener('blur', releaseControls);
+      releaseControls();
+    };
+  }, [dpadRef]);
+
   const bindDPad = (dir: keyof DPadState) => ({
     onPointerDown: (e: React.PointerEvent) => {
       e.preventDefault();
+      e.currentTarget.setPointerCapture(e.pointerId);
       dpadRef.current[dir] = true;
     },
-    onPointerUp: () => {
+    onPointerUp: (e: React.PointerEvent) => {
       dpadRef.current[dir] = false;
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
     },
     onPointerLeave: () => {
       dpadRef.current[dir] = false;
     },
     onPointerCancel: () => {
+      dpadRef.current[dir] = false;
+    },
+    onLostPointerCapture: () => {
       dpadRef.current[dir] = false;
     },
   });
@@ -89,7 +111,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
         </button>
 
         {/* Top-Center: Waypoint Indicator */}
-        <div className="pointer-events-auto flex items-center gap-3 rounded-full bg-sogan/90 px-4 py-2 text-krem border-2 border-emas shadow-lg max-w-[68%] sm:max-w-md">
+        <div className="pointer-events-auto flex items-center gap-3 rounded-full bg-sogan/90 px-4 py-2 text-krem border-2 border-emas shadow-lg max-w-[55%] sm:max-w-md">
           <div
             className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emas/20 border border-emas"
             style={{ transform: `rotate(${-relAngleDeg}deg)` }}
@@ -110,49 +132,59 @@ export const GameHUD: React.FC<GameHUDProps> = ({
           </div>
         </div>
 
-        {/* Top-Right: Quick Quiz Button */}
-        <button
-          onClick={onOpenQuizMenu}
-          className="pointer-events-auto hidden sm:flex items-center gap-2 rounded-full bg-marun/95 px-4 py-2 text-sm font-semibold text-krem border-2 border-emas shadow-lg hover:bg-sogan transition"
-        >
-          <ClipboardList className="w-4 h-4 text-emas" />
-          <span>Menu Soal</span>
-        </button>
+        <div className="pointer-events-auto flex items-center gap-2">
+          <button
+            onClick={onToggleMusic}
+            aria-label={musicEnabled ? 'Matikan musik gamelan' : 'Nyalakan musik gamelan'}
+            aria-pressed={musicEnabled}
+            title={musicEnabled ? 'Matikan musik gamelan' : 'Nyalakan musik gamelan'}
+            className="game-music-button"
+          >
+            {musicEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
+            <span className="hidden lg:inline">Musik</span>
+          </button>
+          <button
+            onClick={onOpenQuizMenu}
+            className="hidden sm:flex items-center gap-2 rounded-full bg-marun/95 px-4 py-2 text-sm font-semibold text-krem border-2 border-emas shadow-lg hover:bg-sogan transition"
+          >
+            <ClipboardList className="w-4 h-4 text-emas" />
+            <span>Menu Soal</span>
+          </button>
+        </div>
       </div>
 
       {/* BOTTOM BAR */}
       <div className="flex items-end justify-between">
         {/* Bottom-Left: D-Pad 4 Arah */}
-        <div className="pointer-events-auto grid grid-cols-3 gap-1.5 w-36 h-36">
-          <div />
+        <div className="game-dpad pointer-events-auto" role="group" aria-label="Kontrol arah perjalanan">
           <button
             {...bindDPad('up')}
             aria-label="Maju"
-            className="flex items-center justify-center rounded-xl bg-sogan/80 border-2 border-emas/80 text-krem active:bg-emas active:text-sogan shadow-md touch-none"
+            className="game-dpad-button game-dpad-up"
           >
-            <ChevronUp className="w-6 h-6" />
+            <ChevronUp size={26} strokeWidth={2.7} />
           </button>
-          <div />
           <button
             {...bindDPad('left')}
             aria-label="Belok Kiri"
-            className="flex items-center justify-center rounded-xl bg-sogan/80 border-2 border-emas/80 text-krem active:bg-emas active:text-sogan shadow-md touch-none"
+            className="game-dpad-button game-dpad-left"
           >
-            <ChevronLeft className="w-6 h-6" />
+            <ChevronLeft size={26} strokeWidth={2.7} />
           </button>
+          <span className="game-dpad-center" aria-hidden="true"><Navigation size={17} fill="currentColor" /></span>
           <button
             {...bindDPad('down')}
             aria-label="Mundur"
-            className="flex items-center justify-center rounded-xl bg-sogan/80 border-2 border-emas/80 text-krem active:bg-emas active:text-sogan shadow-md touch-none"
+            className="game-dpad-button game-dpad-down"
           >
-            <ChevronDown className="w-6 h-6" />
+            <ChevronDown size={26} strokeWidth={2.7} />
           </button>
           <button
             {...bindDPad('right')}
             aria-label="Belok Kanan"
-            className="flex items-center justify-center rounded-xl bg-sogan/80 border-2 border-emas/80 text-krem active:bg-emas active:text-sogan shadow-md touch-none"
+            className="game-dpad-button game-dpad-right"
           >
-            <ChevronRight className="w-6 h-6" />
+            <ChevronRight size={26} strokeWidth={2.7} />
           </button>
         </div>
 

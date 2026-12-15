@@ -217,3 +217,56 @@ button { cursor: pointer; }
   .quiz-score-breakdown { gap: 5px; }
   .quiz-score-breakdown > div { padding: 8px 3px; }
 }
+
+/* Journey opening: a batik toned compass and seven stops bridge the lobby and 3D world. */
+.journey-transition { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; color: #f5e1b5; text-align: center; pointer-events: auto; animation: journey-fade 3.1s ease-in-out both; }
+.journey-transition::before { content: ''; position: absolute; inset: -2px; z-index: -2; background: radial-gradient(circle at center, #60372a 0, #351e19 55%, #211512 100%); clip-path: circle(0 at 50% 50%); animation: journey-reveal .95s cubic-bezier(.2,.7,.2,1) forwards; }
+.journey-transition::after { content: ''; position: absolute; inset: 0; z-index: -1; opacity: .14; background-image: repeating-radial-gradient(circle at 50% 50%, transparent 0 30px, #e9bd6d 31px, transparent 32px), radial-gradient(#d2a963 1px, transparent 1px); background-size: 100% 100%, 32px 32px; animation: journey-pattern 8s linear infinite; }
+.journey-transition-content { width: min(90vw, 600px); padding: 22px; animation: journey-enter .7s .3s both; }
+.journey-transition-kicker { display: block; color: #e6bd78; font: 800 11px system-ui, sans-serif; letter-spacing: .34em; }
+.journey-sigil { width: clamp(120px, 20vh, 170px); margin: 18px auto 22px; color: #dbb16b; filter: drop-shadow(0 0 18px #e8b76c66); animation: journey-pulse 2.4s ease-in-out infinite; }
+.journey-sigil svg { display: block; width: 100%; animation: journey-turn 7s linear infinite; }
+.journey-transition-label { margin: 0 0 7px; color: #d9af6a; font-size: 11px; font-weight: 800; letter-spacing: .27em; }
+.journey-transition h2 { margin: 0; color: #fff1d2; font: 700 clamp(32px, 6vw, 58px)/1.08 Georgia, serif; letter-spacing: -.035em; }
+.journey-transition-subtitle { margin: 13px 0 0; color: #e5ceb0; font-size: clamp(13px, 2vw, 16px); }
+.journey-route { position: relative; display: flex; justify-content: space-between; align-items: center; width: min(72vw, 345px); height: 18px; margin: 33px auto 0; }
+.journey-route-line { position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: linear-gradient(90deg, #bd8542, #f5d595); transform-origin: left; animation: journey-draw 1.7s .85s ease-out both; }
+.journey-route-point { position: relative; width: 11px; height: 11px; border: 2px solid #f2d392; border-radius: 50%; background: #553125; box-shadow: 0 0 0 3px #7b513a, 0 0 13px #eec37c88; animation: journey-point .35s both; }
+.journey-route-point:nth-child(2) { animation-delay: .85s; }
+.journey-route-point:nth-child(3) { animation-delay: 1.05s; }
+.journey-route-point:nth-child(4) { animation-delay: 1.25s; }
+.journey-route-point:nth-child(5) { animation-delay: 1.45s; }
+.journey-route-point:nth-child(6) { animation-delay: 1.65s; }
+.journey-route-point:nth-child(7) { animation-delay: 1.85s; }
+.journey-route-point:nth-child(8) { animation-delay: 2.05s; }
+@keyframes journey-reveal { to { clip-path: circle(110% at 50% 50%); } }
+@keyframes journey-fade { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes journey-enter { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes journey-turn { to { transform: rotate(360deg); } }
+@keyframes journey-pulse { 50% { filter: drop-shadow(0 0 28px #e8b76caa); } }
+@keyframes journey-pattern { to { transform: scale(1.1) rotate(8deg); } }
+@keyframes journey-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes journey-point { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
+
+/* Brass compass controls are large enough for touch and keep the 3D scene visible. */
+.game-dpad { position: relative; display: grid; grid-template-columns: repeat(3, 50px); grid-template-rows: repeat(3, 50px); gap: 2px; width: 154px; height: 154px; padding: 0; filter: drop-shadow(0 6px 10px #170e0b7a); }
+.game-dpad::before { content: ''; position: absolute; z-index: -1; inset: 14px; border: 1px solid #d2a35e88; border-radius: 50%; background: radial-gradient(circle, #523024d9, #281c19a8 72%, transparent); box-shadow: inset 0 0 0 5px #76503355, 0 0 0 2px #3e272366; }
+.game-dpad-button { display: grid; place-items: center; width: 50px; height: 50px; border: 1px solid #e2b56e; border-radius: 14px; background: linear-gradient(145deg, #70442ce8, #38231df2); color: #ffdf9a; box-shadow: inset 0 1px #fff2c866, inset 0 -3px #21120f77, 0 3px 8px #1d110b6b; touch-action: none; user-select: none; transition: transform .12s, background .12s, box-shadow .12s; }
+.game-dpad-button:hover { background: linear-gradient(145deg, #8d5634, #4b2c22); }
+.game-dpad-button:active { transform: scale(.91); background: #d8ae68; color: #3e2723; box-shadow: inset 0 2px 7px #60382177, 0 0 18px #f3ce8eaa; }
+.game-dpad-button:focus-visible, .game-music-button:focus-visible { outline: 3px solid #fff4c5; outline-offset: 2px; }
+.game-dpad-up { grid-column: 2; grid-row: 1; }
+.game-dpad-left { grid-column: 1; grid-row: 2; }
+.game-dpad-right { grid-column: 3; grid-row: 2; }
+.game-dpad-down { grid-column: 2; grid-row: 3; }
+.game-dpad-center { grid-column: 2; grid-row: 2; display: grid; place-items: center; align-self: center; justify-self: center; width: 35px; height: 35px; border: 1px solid #dfb677; border-radius: 50%; background: #b4874b; color: #44291e; box-shadow: inset 0 0 0 4px #d8ae6c, 0 1px 7px #231610; }
+.game-dpad-center svg { transform: rotate(-45deg); }
+.game-music-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 40px; height: 40px; padding: 0 11px; border: 2px solid #c8a24a; border-radius: 999px; background: #3e2723e8; color: #f5ead7; font-size: 12px; font-weight: 700; box-shadow: 0 5px 15px #1a100b55; transition: background .2s, transform .2s; }
+.game-music-button:hover { background: #702f25; transform: translateY(-1px); }
+@media (max-width: 420px) { .game-dpad { transform: scale(.9); transform-origin: bottom left; margin-right: -15px; } }
+@media (prefers-reduced-motion: reduce) {
+  .journey-transition, .journey-transition::before, .journey-transition::after, .journey-transition-content, .journey-sigil, .journey-sigil svg, .journey-route-line, .journey-route-point { animation: none !important; }
+  .journey-transition { background: #351e19; }
+  .journey-transition::before { clip-path: none; }
+  .game-dpad-button, .game-music-button { transition: none; }
+}

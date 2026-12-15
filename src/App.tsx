@@ -1,7 +1,8 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { MATERIAL_CARDS, MaterialCard } from './data/materials';
 import { useGameStore } from './store/useGameStore';
 import { LobbyMenu } from './components/menus/LobbyMenu';
+import { JourneyTransition } from './components/menus/JourneyTransition';
 import {
   BiodataScreen,
   GlossaryScreen,
@@ -37,6 +38,51 @@ export default function App() {
   const [hudRotY, setHudRotY] = useState(0);
   const [showVehicleModal, setShowVehicleModal] = useState(false);
   const [showMaterialDrawer, setShowMaterialDrawer] = useState(false);
+  const [transitioning, setTransitioning] = useState(false);
+  const [musicEnabled, setMusicEnabled] = useState(true);
+  const musicRef = useRef<HTMLAudioElement | null>(null);
+  const journeyTimersRef = useRef<number[]>([]);
+
+  useEffect(() => {
+    if (screen !== 'game3d' && !transitioning) musicRef.current?.pause();
+  }, [screen, transitioning]);
+
+  useEffect(() => () => {
+    journeyTimersRef.current.forEach(window.clearTimeout);
+    musicRef.current?.pause();
+  }, []);
+
+  const getJourneyMusic = () => {
+    if (!musicRef.current) {
+      const audio = new Audio('/audio/gamelan-kraton-yogyakarta.ogg');
+      audio.loop = true;
+      audio.volume = 0.28;
+      musicRef.current = audio;
+    }
+    return musicRef.current;
+  };
+
+  const startJourney = () => {
+    if (transitioning) return;
+    setTransitioning(true);
+    if (musicEnabled) {
+      void getJourneyMusic().play().catch(() => setMusicEnabled(false));
+    }
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    journeyTimersRef.current = [
+      window.setTimeout(() => setScreen('game3d'), reduceMotion ? 80 : 950),
+      window.setTimeout(() => setTransitioning(false), reduceMotion ? 450 : 3100),
+    ];
+  };
+
+  const toggleJourneyMusic = () => {
+    if (musicEnabled) {
+      getJourneyMusic().pause();
+      setMusicEnabled(false);
+    } else {
+      void getJourneyMusic().play().then(() => setMusicEnabled(true)).catch(() => setMusicEnabled(false));
+    }
+  };
 
   const handleTrigger3DMaterial = (card: MaterialCard) => {
     markPointVisited(card.pointNumber);
@@ -45,7 +91,7 @@ export default function App() {
 
   // Screen Routing
   if (screen === 'lobby') {
-    return <LobbyMenu />;
+    return <><LobbyMenu onStartJourney={startJourney} />{transitioning && <JourneyTransition />}</>;
   }
 
   if (screen === 'material-single') {
@@ -72,10 +118,13 @@ export default function App() {
 
   if (screen === 'how-to-play') {
     return (
-      <HowToPlayScreen
-        onBack={() => setScreen('lobby')}
-        onStart3D={() => setScreen('game3d')}
-      />
+      <>
+        <HowToPlayScreen
+          onBack={() => setScreen('lobby')}
+          onStart3D={startJourney}
+        />
+        {transitioning && <JourneyTransition />}
+      </>
     );
   }
 
@@ -128,6 +177,8 @@ export default function App() {
         visitedPoints={visitedPoints}
         selectedVehicle={selectedVehicle}
         dpadRef={dpadRef}
+        musicEnabled={musicEnabled}
+        onToggleMusic={toggleJourneyMusic}
         onGoLobby={() => setScreen('lobby')}
         onOpenMaterialList={() => setShowMaterialDrawer(true)}
         onOpenVehicleModal={() => setShowVehicleModal(true)}
@@ -161,6 +212,7 @@ export default function App() {
           onClose={() => setShowMaterialDrawer(false)}
         />
       )}
+      {transitioning && <JourneyTransition />}
     </div>
   );
 }
