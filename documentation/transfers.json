@@ -1,0 +1,366 @@
+[
+  {
+    "route": "/index.html",
+    "hash": "65cf08702835023b23a5a8e83c17a17e7685d89cffd1155bbc4740474313faae",
+    "bytes": 782,
+    "encoding": "br",
+    "br": 420
+  },
+  {
+    "route": "/kredit.txt",
+    "hash": "626b52b7f669a515f982d57e9cb6e090ca73ec767a9d8eaadb4da32eeeecff5c",
+    "bytes": 3092,
+    "encoding": "br",
+    "br": 1384
+  },
+  {
+    "route": "/THIRD_PARTY.txt",
+    "hash": "38037e9decf6ff112096bb8612caed6b237e1ef1025d1a702ed2883cb67756e5",
+    "bytes": 16974,
+    "encoding": "br",
+    "br": 1360
+  },
+  {
+    "route": "/assets/Game-DIFswN7Q.js",
+    "hash": "1f193ae698152149d324b24ddb441c97472d9d9e006039ee3ed26dbf130d3b30",
+    "bytes": 870479,
+    "encoding": "br",
+    "br": 211967
+  },
+  {
+    "route": "/assets/index-bhfCcZdH.js",
+    "hash": "d0fd98d6455b5c0a2a51f237458b91d5ab49c3e4d5447a573275cd7c2fcc5075",
+    "bytes": 287364,
+    "encoding": "br",
+    "br": 79049
+  },
+  {
+    "route": "/assets/index-DYmi7sVs.css",
+    "hash": "4ff36c1082c811381064823030f8186b8764a87c51fea338d872ac6185047de5",
+    "bytes": 50205,
+    "encoding": "br",
+    "br": 11070
+  },
+  {
+    "route": "/audio/gamelan-web.ogg",
+    "hash": "3a824216fea7d9e37ad04174940652a725ce718858feb73358c98cf1d7fa0747",
+    "bytes": 618377,
+    "encoding": "identity",
+    "br": 618377
+  },
+  {
+    "route": "/illustrations/female.webp",
+    "hash": "bea40162bf098909401432417e5759a554683e394fa9c9805125926039439814",
+    "bytes": 36842,
+    "encoding": "identity",
+    "br": 36842
+  },
+  {
+    "route": "/illustrations/male.webp",
+    "hash": "8e3449b19bac95ba3aaae7b82fc5b6701984b05b082f221c313261b361c436dd",
+    "bytes": 37168,
+    "encoding": "identity",
+    "br": 37168
+  },
+  {
+    "route": "/images/lobby-kraton.webp",
+    "hash": "431c8203ce8f096abd76351ddfe2393035330dc9b904c20c609453e08d7cc76d",
+    "bytes": 317854,
+    "encoding": "identity",
+    "br": 317854
+  },
+  {
+    "route": "/models/characters/female.glb",
+    "hash": "df4740bcba35dc4f8fcf848fd96f3df4311dfb49021b5fe7e39e15a85377bb05",
+    "bytes": 1144436,
+    "encoding": "br",
+    "br": 439072
+  },
+  {
+    "route": "/models/characters/male.glb",
+    "hash": "e2cd758a12721f952f5eb38110fb7e828eb69158ce8b97df093fae803ec76401",
+    "bytes": 980176,
+    "encoding": "br",
+    "br": 396599
+  },
+  {
+    "route": "/models/environments/01_tugu.glb",
+    "hash": "dd2c45edb1d6ab6f5db11fe077059bbb846647f8f8ac0abf0aa05d0368e2c347",
+    "bytes": 1799248,
+    "encoding": "br",
+    "br": 226695
+  },
+  {
+    "route": "/models/environments/02_koridor_utara.glb",
+    "hash": "93fee28ebb3873f24bfa7c6345a970df8d9d4713443d88113f0536d1b6e0d0f4",
+    "bytes": 1550916,
+    "encoding": "br",
+    "br": 180513
+  },
+  {
+    "route": "/models/environments/03_alun_utara.glb",
+    "hash": "4f7e29fe9c3a840c7197d9902c599125a6d86c1c11b4c6415e472ca4b933a308",
+    "bytes": 1281468,
+    "encoding": "br",
+    "br": 265266
+  },
+  {
+    "route": "/models/environments/04_keraton.glb",
+    "hash": "c2c97092dac2ec43fe86ecc7fece1220893c9ccf77ca225ab193798e8cef6358",
+    "bytes": 2526684,
+    "encoding": "br",
+    "br": 422069
+  },
+  {
+    "route": "/models/environments/05_alun_selatan.glb",
+    "hash": "d04ef0d5fe26d78dc062202d2891534c8d41fcdfbf73048429e57cf236944576",
+    "bytes": 1160896,
+    "encoding": "br",
+    "br": 252288
+  },
+  {
+    "route": "/models/environments/06_koridor_selatan.glb",
+    "hash": "80e23f67193072d111736b56f76d334371f7dee65e1dd3d4fac01db00c5e6fc0",
+    "bytes": 599768,
+    "encoding": "br",
+    "br": 151773
+  },
+  {
+    "route": "/models/environments/07_krapyak.glb",
+    "hash": "7845f03abeb6d64a0fbced28d226a59168903a45cd8ff572582d9426a6e6e7e1",
+    "bytes": 1587808,
+    "encoding": "br",
+    "br": 206975
+  },
+  {
+    "route": "/models/environments/textures/alang_a09f88f3a2.png",
+    "hash": "a09f88f3a2e24cb3ff5e9557b4d5c2b0e5ece40dea1169a0f397472d38ee2b14",
+    "bytes": 20747,
+    "encoding": "identity",
+    "br": 20747
+  },
+  {
+    "route": "/models/environments/textures/bark_dc0fc9aa3f.jpg",
+    "hash": "dc0fc9aa3fc82017377bb481af87ed044b79f988e66fddcc83ee3d659f0cda68",
+    "bytes": 23935,
+    "encoding": "identity",
+    "br": 23935
+  },
+  {
+    "route": "/models/environments/textures/daun_75a697ccab.png",
+    "hash": "75a697ccab91834b01b98fa3a16f8591f67b63c5f8f2e0aadbd68a19b4c32edc",
+    "bytes": 46894,
+    "encoding": "identity",
+    "br": 46894
+  },
+  {
+    "route": "/models/environments/textures/grain_c949ebe008.jpg",
+    "hash": "c949ebe0088e7809731297590915875df56e9c205118693eea4a53bde60aa1ef",
+    "bytes": 47867,
+    "encoding": "identity",
+    "br": 47867
+  },
+  {
+    "route": "/models/environments/textures/grassN_5ada36f3d9.jpg",
+    "hash": "5ada36f3d996b4a27761a8cdf8ae7dd0431b794bb3623cfa1c11f867cdc615e0",
+    "bytes": 3830,
+    "encoding": "identity",
+    "br": 3830
+  },
+  {
+    "route": "/models/environments/textures/grassR_b1c7cfea28.png",
+    "hash": "b1c7cfea28b786f98f4f7ac2af61040f670879e01c34bae4c9d66edb0b437e9a",
+    "bytes": 2068,
+    "encoding": "identity",
+    "br": 2068
+  },
+  {
+    "route": "/models/environments/textures/grass_448c0d9cb8.jpg",
+    "hash": "448c0d9cb8d9add4d3bcbe4f2913cc3f51fbe3615c9848dae582d7e7ef6efae3",
+    "bytes": 40550,
+    "encoding": "identity",
+    "br": 40550
+  },
+  {
+    "route": "/models/environments/textures/limeN_cb7ab2972b.jpg",
+    "hash": "cb7ab2972be5b1adcf7c225f9f0774e2d37641deea222a014d8fba6a5babb313",
+    "bytes": 758,
+    "encoding": "identity",
+    "br": 758
+  },
+  {
+    "route": "/models/environments/textures/limeR_06f4fdebf3.png",
+    "hash": "06f4fdebf3aa42a4f5143d14511e01cbd8dafd80d8cfa95fe9325eea38090a24",
+    "bytes": 2201,
+    "encoding": "identity",
+    "br": 2201
+  },
+  {
+    "route": "/models/environments/textures/lime_5a376550fc.jpg",
+    "hash": "5a376550fc25cd050b8432b436af832d67bec9cabe3a0857909238be073addf0",
+    "bytes": 12414,
+    "encoding": "identity",
+    "br": 12414
+  },
+  {
+    "route": "/models/environments/textures/materi_664f24817c.jpg",
+    "hash": "664f24817c764dc01025c57dda18708c2fb2a3232908ce0eb77eb39f9f5925de",
+    "bytes": 192198,
+    "encoding": "identity",
+    "br": 192198
+  },
+  {
+    "route": "/models/environments/textures/pachira_e307974685.png",
+    "hash": "e307974685b0c6cda102cf7e353bf8f2c25d642f3ab6fecfb43c3290c1eb9269",
+    "bytes": 12696,
+    "encoding": "identity",
+    "br": 12696
+  },
+  {
+    "route": "/models/environments/textures/pathN_6085d5be80.jpg",
+    "hash": "6085d5be80626c58759e1d8b0a1d2a71fcce49a39a86d444f2d4df02c760a119",
+    "bytes": 1563,
+    "encoding": "identity",
+    "br": 1563
+  },
+  {
+    "route": "/models/environments/textures/pathR_daedbf1196.png",
+    "hash": "daedbf119682e9835875659c671c5a9d684054ca394b91153ff6c2c99cecda1e",
+    "bytes": 7306,
+    "encoding": "identity",
+    "br": 7306
+  },
+  {
+    "route": "/models/environments/textures/path_6ae59da55b.jpg",
+    "hash": "6ae59da55b4eec673825b813b9290b3829de9cffdaac30b0286e131f47d417a7",
+    "bytes": 62184,
+    "encoding": "identity",
+    "br": 62184
+  },
+  {
+    "route": "/models/environments/textures/patioN_a3e0bf573c.jpg",
+    "hash": "a3e0bf573cd94322572d243e02d765a0b8473fbe0488ffd8499f445d2c4d54c5",
+    "bytes": 1147,
+    "encoding": "identity",
+    "br": 1147
+  },
+  {
+    "route": "/models/environments/textures/patioR_e2bd4e0797.png",
+    "hash": "e2bd4e079767262d94979def1d1d32a8892f521623623e8c0f836e7e75bb0998",
+    "bytes": 4539,
+    "encoding": "identity",
+    "br": 4539
+  },
+  {
+    "route": "/models/environments/textures/patio_6b39535a76.jpg",
+    "hash": "6b39535a76141342983cf8fc6d6242926ffc53405c38930399dd62478e415571",
+    "bytes": 28249,
+    "encoding": "identity",
+    "br": 28249
+  },
+  {
+    "route": "/models/environments/textures/sandN_494fa87dea.jpg",
+    "hash": "494fa87dea1d037ea03aacd791776e20ab00447d43bd7aea628c47143e198d6a",
+    "bytes": 32927,
+    "encoding": "identity",
+    "br": 32927
+  },
+  {
+    "route": "/models/environments/textures/sandR_72d5987558.png",
+    "hash": "72d5987558bc4fdeb0daf338c6ae619fbb2c9537b1bbdd6384370aaa8ce41e86",
+    "bytes": 10253,
+    "encoding": "identity",
+    "br": 10253
+  },
+  {
+    "route": "/models/environments/textures/sand_a3beddb69d.jpg",
+    "hash": "a3beddb69d4a9316a0e13136f3231b0bb01f56faa482edd72b64093c2ee26755",
+    "bytes": 119508,
+    "encoding": "identity",
+    "br": 119508
+  },
+  {
+    "route": "/models/environments/textures/stoneN_845b29bdc9.jpg",
+    "hash": "845b29bdc9812b39db4123f07d2554be9d83e20e0809eaa10a82981ac7a05503",
+    "bytes": 29392,
+    "encoding": "identity",
+    "br": 29392
+  },
+  {
+    "route": "/models/environments/textures/stoneR_970c7c9bd5.png",
+    "hash": "970c7c9bd5dd2e187118042cbe85bfb669d5e1582d6ae37716954a07cd1c2331",
+    "bytes": 10387,
+    "encoding": "identity",
+    "br": 10387
+  },
+  {
+    "route": "/models/environments/textures/stone_c2542c36ff.jpg",
+    "hash": "c2542c36ff20186e4cc0cce48d2a90ce2c9b7a668fee75cad776e5e5962887b5",
+    "bytes": 129971,
+    "encoding": "identity",
+    "br": 129971
+  },
+  {
+    "route": "/models/environments/textures/teakN_5b987f11ab.jpg",
+    "hash": "5b987f11abf875c87239ed1c1d5767d6dbee396ad04e2636655b28bcbc102a4b",
+    "bytes": 617,
+    "encoding": "identity",
+    "br": 617
+  },
+  {
+    "route": "/models/environments/textures/teakR_a95622ff11.png",
+    "hash": "a95622ff1196e23809e9202bba018b73284d05824c3dbb8af3d044d354781ccb",
+    "bytes": 11294,
+    "encoding": "identity",
+    "br": 11294
+  },
+  {
+    "route": "/models/environments/textures/teak_d50e5e6324.jpg",
+    "hash": "d50e5e63245753aa4217572a85b0d234fe1435ac6cf4875bef1ad8ecb48082a6",
+    "bytes": 22162,
+    "encoding": "identity",
+    "br": 22162
+  },
+  {
+    "route": "/models/environments/textures/tileN_e0e6d8ae5a.jpg",
+    "hash": "e0e6d8ae5ae8df4745a7f441c5ac6a703c1b6b3931e93f225574cff10ffc0dda",
+    "bytes": 42529,
+    "encoding": "identity",
+    "br": 42529
+  },
+  {
+    "route": "/models/environments/textures/tileR_c51a732f27.png",
+    "hash": "c51a732f2796392b22bf7dd4d0fb63c63d5d1179e028d06cceb9aae8ac83bdb5",
+    "bytes": 11124,
+    "encoding": "identity",
+    "br": 11124
+  },
+  {
+    "route": "/models/environments/textures/tile_5c38a17f40.jpg",
+    "hash": "5c38a17f4078e948db852dc5422710c4aceb29b46297e4e80637d7053799d467",
+    "bytes": 131483,
+    "encoding": "identity",
+    "br": 131483
+  },
+  {
+    "route": "/models/environments/textures/woodN_d060fdc988.jpg",
+    "hash": "d060fdc98806dd2e3e52857eb4abb4407a36c51f134c0780125ae7d97aca07e5",
+    "bytes": 539,
+    "encoding": "identity",
+    "br": 539
+  },
+  {
+    "route": "/models/environments/textures/woodR_9caa9e9be1.png",
+    "hash": "9caa9e9be1c63ea6e2f2a6f6ba85e48c79206388cce8799c6892fbf703fc0003",
+    "bytes": 11579,
+    "encoding": "identity",
+    "br": 11579
+  },
+  {
+    "route": "/models/environments/textures/wood_f2a0d655cd.jpg",
+    "hash": "f2a0d655cd94456356fdf8b7ee00e4b098917371c5300aae8c52d52f11d67ba5",
+    "bytes": 38805,
+    "encoding": "identity",
+    "br": 38805
+  }
+]

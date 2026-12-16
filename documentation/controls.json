@@ -1,0 +1,12 @@
+{
+  "passed": [
+    "Reduced viewport while typing, Enter, duplicate submit",
+    "Music playback, pause menu and toggle",
+    "Female walk, WASD, all four arrows",
+    "Female sprint, stop and idle",
+    "Touch cancel and resize during a drag",
+    "Identity change cancelled, confirmed and isolated"
+  ],
+  "errors": [],
+  "warnings": []
+}

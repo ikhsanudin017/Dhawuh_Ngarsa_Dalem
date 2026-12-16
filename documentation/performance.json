@@ -1,0 +1,155 @@
+{
+  "samples": [
+    {
+      "width": 1366,
+      "height": 768,
+      "gender": "male",
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "environment": [
+        1535785,
+        3640400
+      ],
+      "character": [
+        [
+          "/models/characters/male.glb",
+          396599,
+          980176
+        ]
+      ],
+      "ready": 2253,
+      "lobby": [
+        408393,
+        656205,
+        409593
+      ],
+      "total": [
+        3171121,
+        6765637,
+        3183421
+      ],
+      "frames": 468,
+      "fps": 60.01,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 18.3,
+      "draw": [
+        223,
+        260
+      ],
+      "triangles": [
+        187462,
+        203308
+      ],
+      "quality": [
+        1,
+        1
+      ],
+      "textures": [
+        35,
+        35
+      ],
+      "distanceZ": [
+        -20.99369102905988,
+        -15.17208940096066
+      ],
+      "render": [
+        1366,
+        768
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "gender": "female",
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "environment": [
+        1535785,
+        3640400
+      ],
+      "character": [
+        [
+          "/models/characters/female.glb",
+          439072,
+          1144436
+        ]
+      ],
+      "ready": 2318,
+      "lobby": [
+        408393,
+        656205,
+        409593
+      ],
+      "total": [
+        2689306,
+        6405609,
+        2702206
+      ],
+      "frames": 468,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.9,
+      "max": 17.1,
+      "draw": [
+        163,
+        207
+      ],
+      "triangles": [
+        188990,
+        208410
+      ],
+      "quality": [
+        1,
+        1
+      ],
+      "textures": [
+        35,
+        35
+      ],
+      "distanceZ": [
+        -20.993618377587474,
+        -15.17014954792187
+      ],
+      "render": [
+        390,
+        844
+      ]
+    }
+  ],
+  "errors": [],
+  "verified": 52,
+  "sizes": {
+    "runtime": [
+      14755357,
+      4665207
+    ],
+    "js": [
+      1157843,
+      291016
+    ],
+    "all": [
+      15984253,
+      4970457
+    ],
+    "env": [
+      11620504,
+      2819295
+    ],
+    "textures": [
+      1113716,
+      1113716
+    ],
+    "male": [
+      980176,
+      396599
+    ],
+    "female": [
+      1144436,
+      439072
+    ],
+    "keraton": [
+      2526684,
+      422069
+    ]
+  },
+  "browser": "159.0.8154.107"
+}

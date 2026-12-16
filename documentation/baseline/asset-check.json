@@ -1,0 +1,136 @@
+{
+  "world": "90d61b05476caa59261d616c77d007f7b76788515c87a2b1c5212c710b539bf3",
+  "originalMale": "8701008ada8d7f08a2ccf109330a5b5c7af1c4cfd05c8df483d335ec754cae12",
+  "models": {
+    "female": {
+      "bytes": 1144436,
+      "gzip": 576240,
+      "sha": "df4740bcba35dc4f8fcf848fd96f3df4311dfb49021b5fe7e39e15a85377bb05",
+      "meshes": 7,
+      "triangles_uninstanced": 21178,
+      "materials": 7,
+      "clips": [
+        "Idle_Loop",
+        "Run_Loop",
+        "Walk_Formal_Loop",
+        "Walk_Loop"
+      ],
+      "joints": 81,
+      "images": 1,
+      "max": 1024,
+      "rgbaMipEstimate": 5592405
+    },
+    "male": {
+      "bytes": 980176,
+      "gzip": 524117,
+      "sha": "e2cd758a12721f952f5eb38110fb7e828eb69158ce8b97df093fae803ec76401",
+      "meshes": 3,
+      "triangles_uninstanced": 14734,
+      "materials": 3,
+      "clips": [
+        "Idle_Loop",
+        "Run_Loop",
+        "Walk_Formal_Loop",
+        "Walk_Loop"
+      ],
+      "joints": 81,
+      "images": 1,
+      "max": 1024,
+      "rgbaMipEstimate": 5592405
+    },
+    "01_tugu": {
+      "bytes": 1799248,
+      "gzip": 361136,
+      "sha": "dd2c45edb1d6ab6f5db11fe077059bbb846647f8f8ac0abf0aa05d0368e2c347",
+      "meshes": 28,
+      "triangles_uninstanced": 25833,
+      "materials": 34,
+      "clips": [],
+      "joints": 0,
+      "images": 29,
+      "max": 768,
+      "rgbaMipEstimate": 20578304
+    },
+    "02_koridor_utara": {
+      "bytes": 1550916,
+      "gzip": 313054,
+      "sha": "93fee28ebb3873f24bfa7c6345a970df8d9d4713443d88113f0536d1b6e0d0f4",
+      "meshes": 22,
+      "triangles_uninstanced": 21726,
+      "materials": 32,
+      "clips": [],
+      "joints": 0,
+      "images": 23,
+      "max": 768,
+      "rgbaMipEstimate": 17214122
+    },
+    "03_alun_utara": {
+      "bytes": 1281468,
+      "gzip": 335897,
+      "sha": "4f7e29fe9c3a840c7197d9902c599125a6d86c1c11b4c6415e472ca4b933a308",
+      "meshes": 14,
+      "triangles_uninstanced": 18766,
+      "materials": 25,
+      "clips": [],
+      "joints": 0,
+      "images": 27,
+      "max": 768,
+      "rgbaMipEstimate": 22216704
+    },
+    "04_keraton": {
+      "bytes": 2526684,
+      "gzip": 549182,
+      "sha": "c2c97092dac2ec43fe86ecc7fece1220893c9ccf77ca225ab193798e8cef6358",
+      "meshes": 48,
+      "triangles_uninstanced": 35894,
+      "materials": 36,
+      "clips": [],
+      "joints": 0,
+      "images": 33,
+      "max": 1344,
+      "rgbaMipEstimate": 30102869
+    },
+    "05_alun_selatan": {
+      "bytes": 1160896,
+      "gzip": 314653,
+      "sha": "d04ef0d5fe26d78dc062202d2891534c8d41fcdfbf73048429e57cf236944576",
+      "meshes": 14,
+      "triangles_uninstanced": 17022,
+      "materials": 26,
+      "clips": [],
+      "joints": 0,
+      "images": 29,
+      "max": 768,
+      "rgbaMipEstimate": 22915754
+    },
+    "06_koridor_selatan": {
+      "bytes": 599768,
+      "gzip": 185101,
+      "sha": "80e23f67193072d111736b56f76d334371f7dee65e1dd3d4fac01db00c5e6fc0",
+      "meshes": 14,
+      "triangles_uninstanced": 8510,
+      "materials": 25,
+      "clips": [],
+      "joints": 0,
+      "images": 23,
+      "max": 768,
+      "rgbaMipEstimate": 17214122
+    },
+    "07_krapyak": {
+      "bytes": 1587808,
+      "gzip": 323028,
+      "sha": "7845f03abeb6d64a0fbced28d226a59168903a45cd8ff572582d9426a6e6e7e1",
+      "meshes": 41,
+      "triangles_uninstanced": 22976,
+      "materials": 34,
+      "clips": [],
+      "joints": 0,
+      "images": 29,
+      "max": 768,
+      "rgbaMipEstimate": 20578304
+    }
+  },
+  "textures": 1113716,
+  "textureMemory": 30102869,
+  "textures_verified": 33
+}

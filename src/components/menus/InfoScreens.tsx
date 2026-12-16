@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, AlertTriangle, CheckCircle2, BookOpen, Gamepad2, User } from 'lucide-react';
+import { ArrowLeft, AlertTriangle, CheckCircle2, BookOpen, Gamepad2 } from 'lucide-react';
 import {
   AUTHOR_BIODATA,
   COMMON_MISTAKES,
@@ -51,10 +51,10 @@ export const HowToPlayScreen: React.FC<{ onBack: () => void; onStart3D: () => vo
         </div>
         <p>
           • <strong>Laptop/PC:</strong> Gunakan tombol keyboard <code>W A S D</code> atau{' '}
-          <code>Panah Atas/Bawah/Kiri/Kanan</code> untuk berjalan dan berbelok.
+          <code>Panah Atas/Bawah/Kiri/Kanan</code> untuk berjalan. Tahan Shift untuk lari, seret untuk melihat sekitar, gulir untuk mengatur jarak kamera. Esc membuka menu jeda.
         </p>
         <p>
-          • <strong>HP/Tablet:</strong> Tekan dan tahan tombol <strong>D-Pad 4 Arah</strong> di pojok kiri bawah layar.
+          • <strong>HP/Tablet:</strong> Geser stik analog kiri. Sambil berjalan, seret area kosong untuk melihat sekitar dan tahan Lari.
         </p>
       </div>
 
@@ -64,20 +64,20 @@ export const HowToPlayScreen: React.FC<{ onBack: () => void; onStart3D: () => vo
           <span>2. Membuka 7 Titik Materi</span>
         </div>
         <p>
-          • Ikuti panah <strong>Waypoint</strong> di tengah atas layar untuk menuju 7 papan informasi di sepanjang pelataran Keraton.
+          • Ketuk penunjuk di tengah atas untuk mengikuti rute ke titik belajar atau menghentikannya.
         </p>
         <p>
-          • Masuki lingkaran cahaya di depan papan untuk membuka kartu materi secara otomatis, atau klik tombol <strong>Baca Materi</strong> di kanan bawah.
+          • Dekati papan untuk membaca materi. Untuk membukanya lagi, tekan E atau ketuk Buka materi. Daftar kartu tersedia di ikon buku.
         </p>
       </div>
 
       <div className="rounded-xl bg-white/80 border border-emas/60 p-4 space-y-2">
-        <div className="font-bold text-keraton">3. Avatar &amp; Kendaraan Luar Keraton</div>
+        <div className="font-bold text-keraton">3. Mengganti karakter</div>
         <p>
-          • Pilih avatar favoritmu di Lobby (Abdi Dalem Prajurit, Bagian Masak, Kebersihan, Putri Berkebaya, atau profesi lainnya).
+          • Pilih karakter di lobi. Di perjalanan, gunakan ikon dua orang untuk berganti karakter tanpa kehilangan posisi atau nilai.
         </p>
         <p>
-          • Tekan tombol <strong>Kendaraan</strong> di pojok kanan bawah untuk berganti antara Jalan Kaki, Sepeda, Becak, Motor, atau Mobil saat menjelajah menuju Panggung Krapyak, Alun-Alun, dan Tugu Yogyakarta.
+          • Saat ini perjalanan dilakukan dengan berjalan atau berlari. Kendaraan dan profesi tambahan masih ditunda.
         </p>
       </div>
 
@@ -92,16 +92,17 @@ export const HowToPlayScreen: React.FC<{ onBack: () => void; onStart3D: () => vo
       </div>
     </div>
 
+    <p className="text-xs italic text-sogan/70">{DISCLAIMER_NOTE}</p>
     <div className="text-center pt-2">
       <button
         onClick={onStart3D}
         className="rounded-full bg-marun px-8 py-3 text-sm font-bold text-krem border-2 border-emas shadow-md hover:bg-sogan transition"
       >
-        Siap! Mulai Petualangan 3D Sekarang
+        Mulai Perjalanan
       </button>
     </div>
     <p className="text-center text-xs text-sogan/70">
-      Musik perjalanan: <a className="underline" href="https://commons.wikimedia.org/wiki/File:Gamelan_angka_1_Kraton_Ngayogyakarta.ogg" target="_blank" rel="noopener noreferrer">RTB45, Gamelan angka 1 Kraton Ngayogyakarta</a> (<a className="underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).
+      <a className="underline" href="/kredit.txt" target="_blank" rel="noreferrer">Kredit aset</a> · Musik perjalanan oleh  <a className="underline" href="https://commons.wikimedia.org/wiki/File:Gamelan_angka_1_Kraton_Ngayogyakarta.ogg" target="_blank" rel="noopener noreferrer">RTB45, Gamelan angka 1 Kraton Ngayogyakarta</a> (<a className="underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).
     </p>
   </ScreenWrapper>
 );
@@ -175,31 +176,7 @@ export const BiodataScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => (
       <div className="text-xs text-sogan/80">{AUTHOR_BIODATA.topic}</div>
     </div>
 
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-      {AUTHOR_BIODATA.authors.map((a, idx) => (
-        <div
-          key={idx}
-          className="rounded-2xl bg-white/85 border-2 border-emas/60 p-5 flex items-start gap-4"
-        >
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-sogan text-emas border-2 border-emas">
-            <User className="w-7 h-7" />
-          </div>
-          <div className="space-y-1 text-sm text-sogan">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-marun">
-              {a.role}
-            </div>
-            <div className="font-serif text-base font-bold text-keraton">{a.name}</div>
-            <div className="text-xs text-sogan/80">NIM/NIP: {a.nim}</div>
-            <div className="text-xs text-sogan/80">{a.institution}</div>
-            <div className="text-xs text-sogan/70">{a.email}</div>
-          </div>
-        </div>
-      ))}
-    </div>
-
-    <p className="text-xs text-center text-sogan/70">
-      *Edit data profil penyusun secara langsung pada file <code>src/data/materials.ts</code> (konstanta <code>AUTHOR_BIODATA</code>).
-    </p>
+    <p>Identitas penyusun dan pembimbing belum tersedia dalam bahan yang diterima.</p>
   </ScreenWrapper>
 );
 
@@ -208,7 +185,7 @@ export const MaterialListDrawer: React.FC<{
   onSelectCard: (id: number) => void;
   onClose: () => void;
 }> = ({ visitedPoints, onSelectCard, onClose }) => (
-  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+  <div role="dialog" aria-modal="true" aria-label="Daftar materi" className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
     <div className="keraton-card w-full max-w-xl rounded-2xl overflow-hidden">
       <div className="flex items-center justify-between px-5 py-4 border-b border-emas/40">
         <div>
@@ -226,7 +203,7 @@ export const MaterialListDrawer: React.FC<{
           Tutup
         </button>
       </div>
-      <div className="p-4 space-y-2 max-h-[70vh] overflow-y-auto custom-scroll">
+      <div className="p-4 space-y-2 max-h-[min(70dvh,calc(100dvh-140px))] overflow-y-auto custom-scroll">
         {MATERIAL_CARDS.map((card) => {
           const visited = visitedPoints.includes(card.pointNumber);
           return (

@@ -1,0 +1,273 @@
+{
+  "errors": [],
+  "warnings": [],
+  "passed": {
+    "Mouse": {
+      "x": 0,
+      "y": 0,
+      "z": -21,
+      "yaw": 0.5,
+      "pitch": 0.3700000000000001,
+      "zoom": 4.42,
+      "rotation": 0,
+      "zone": 3,
+      "clip": "Idle_Loop",
+      "time": 2.414599999994039,
+      "speed": 0,
+      "loaded": [
+        3
+      ],
+      "draw": 241,
+      "tri": 205222,
+      "tex": 35,
+      "geo": 220,
+      "quality": 1,
+      "avatar": "male",
+      "actor": 1
+    },
+    "Whole world": {
+      "samples": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": -57.187214091660096,
+          "yaw": 0,
+          "pitch": 0.23,
+          "zoom": 4.1,
+          "rotation": 3.1415926535897913,
+          "zone": 2,
+          "clip": "Run_Loop",
+          "time": 11.312000000000006,
+          "speed": 4.700000000000051,
+          "loaded": [
+            3,
+            2
+          ],
+          "draw": 307,
+          "tri": 256670,
+          "tex": 35,
+          "geo": 276,
+          "quality": 1,
+          "avatar": "male",
+          "actor": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -154.28921409166065,
+          "yaw": 0,
+          "pitch": 0.23,
+          "zoom": 4.1,
+          "rotation": 3.1415926535897913,
+          "zone": 1,
+          "clip": "Run_Loop",
+          "time": 31.971999999999884,
+          "speed": 4.70000000000143,
+          "loaded": [
+            2,
+            1
+          ],
+          "draw": 164,
+          "tri": 135992,
+          "tex": 35,
+          "geo": 166,
+          "quality": 1,
+          "avatar": "male",
+          "actor": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -214.92062409164623,
+          "yaw": 0,
+          "pitch": 0.23,
+          "zoom": 4.1,
+          "rotation": 3.1415926535897913,
+          "zone": 0,
+          "clip": "Run_Loop",
+          "time": 44.872299999996926,
+          "speed": 4.7000000000011095,
+          "loaded": [
+            1,
+            0
+          ],
+          "draw": 280,
+          "tri": 191562,
+          "tex": 35,
+          "geo": 282,
+          "quality": 1,
+          "avatar": "male",
+          "actor": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -189.57189479044376,
+          "yaw": 0,
+          "pitch": 0.23,
+          "zoom": 4.1,
+          "rotation": 1.9296978180862197e-38,
+          "zone": 1,
+          "clip": "Run_Loop",
+          "time": 50.438399999991034,
+          "speed": 4.699999999998501,
+          "loaded": [
+            1,
+            0
+          ],
+          "draw": 229,
+          "tri": 178160,
+          "tex": 35,
+          "geo": 284,
+          "quality": 1,
+          "avatar": "male",
+          "actor": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -149.62330479043052,
+          "yaw": 0,
+          "pitch": 0.23,
+          "zoom": 4.1,
+          "rotation": 1.6731095588458567e-97,
+          "zone": 2,
+          "clip": "Run_Loop",
+          "time": 58.93809999999409,
+          "speed": 4.699999999998957,
+          "loaded": [
+            1,
+            2
+          ],
+          "draw": 158,
+          "tri": 134636,
+          "tex": 35,
+          "geo": 237,
+          "quality": 1,
+          "avatar": "male",
+          "actor": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -48.837444790444025,
+          "yaw": 0,
+          "pitch": 0.23,
+          "zoom": 4.1,
+          "rotation": 1.647176751169067e-246,
+          "zone": 3,
+          "clip": "Run_Loop",
+          "time": 80.38189999999084,
+          "speed": 4.6999999999998545,
+          "loaded": [
+            2,
+            3
+          ],
+          "draw": 335,
+          "tri": 258922,
+          "tex": 35,
+          "geo": 303,
+          "quality": 1,
+          "avatar": "male",
+          "actor": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 54.62600520955582,
+          "yaw": 0,
+          "pitch": 0.23,
+          "zoom": 4.1,
+          "rotation": 2e-323,
+          "zone": 4,
+          "clip": "Run_Loop",
+          "time": 102.39539999999054,
+          "speed": 4.700000000000021,
+          "loaded": [
+            3,
+            4
+          ],
+          "draw": 164,
+          "tri": 231168,
+          "tex": 35,
+          "geo": 299,
+          "quality": 1,
+          "avatar": "male",
+          "actor": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 154.091165209541,
+          "yaw": 0,
+          "pitch": 0.23,
+          "zoom": 4.1,
+          "rotation": 2e-323,
+          "zone": 5,
+          "clip": "Run_Loop",
+          "time": 123.55819999998745,
+          "speed": 4.699999999999829,
+          "loaded": [
+            4,
+            5
+          ],
+          "draw": 127,
+          "tri": 143990,
+          "tex": 35,
+          "geo": 136,
+          "quality": 1,
+          "avatar": "male",
+          "actor": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 209.15166520953804,
+          "yaw": 0,
+          "pitch": 0.23,
+          "zoom": 4.1,
+          "rotation": 2e-323,
+          "zone": 6,
+          "clip": "Run_Loop",
+          "time": 135.273199999988,
+          "speed": 4.699999999999829,
+          "loaded": [
+            5,
+            6
+          ],
+          "draw": 175,
+          "tri": 179298,
+          "tex": 35,
+          "geo": 228,
+          "quality": 1,
+          "avatar": "male",
+          "actor": 1
+        }
+      ],
+      "end": {
+        "x": 0,
+        "y": 0,
+        "z": 209.50868214596326,
+        "yaw": 0,
+        "pitch": 0.23,
+        "zoom": 4.1,
+        "rotation": 2e-323,
+        "zone": 6,
+        "clip": "Idle_Loop",
+        "time": 136.10649999999998,
+        "speed": 0.000010668009398421308,
+        "loaded": [
+          5,
+          6
+        ],
+        "draw": 175,
+        "tri": 179298,
+        "tex": 35,
+        "geo": 228,
+        "quality": 1,
+        "avatar": "male",
+        "actor": 1
+      }
+    }
+  }
+}

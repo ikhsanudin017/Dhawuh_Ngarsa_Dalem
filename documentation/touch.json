@@ -1,0 +1,10 @@
+{
+  "passed": [
+    "Female stops at the obstacle",
+    "Tap waypoint, revisit, wrong answer feedback, correct answer",
+    "Partial U1, empty U2"
+  ],
+  "errors": [],
+  "warnings": [],
+  "wallX": 3.1690095910985723
+}

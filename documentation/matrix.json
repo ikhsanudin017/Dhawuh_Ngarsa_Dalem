@@ -1,0 +1,155 @@
+{
+  "errors": [],
+  "warnings": [],
+  "passed": {
+    "C": {
+      "x": 0,
+      "y": 0,
+      "z": -21,
+      "yaw": 0,
+      "pitch": 0.23,
+      "zoom": 4.1,
+      "rotation": 0,
+      "zone": 3,
+      "clip": "Idle_Loop",
+      "time": 0.6084999999999999,
+      "speed": 0,
+      "loaded": [
+        3
+      ],
+      "draw": 207,
+      "tri": 208410,
+      "tex": 35,
+      "geo": 181,
+      "quality": 1,
+      "avatar": "female",
+      "actor": 1
+    },
+    "I": {
+      "before": {
+        "x": 0,
+        "y": 0,
+        "z": -21,
+        "yaw": 0,
+        "pitch": 0.23,
+        "zoom": 4.1,
+        "rotation": 0,
+        "zone": 3,
+        "clip": "Idle_Loop",
+        "time": 1.456899999991059,
+        "speed": 0,
+        "loaded": [
+          3
+        ],
+        "draw": 207,
+        "tri": 208410,
+        "tex": 35,
+        "geo": 181,
+        "quality": 1,
+        "avatar": "female",
+        "actor": 1
+      },
+      "whileMoving": {
+        "x": 0.2293063708093884,
+        "y": 0,
+        "z": -17.629056812675465,
+        "yaw": 0.43200000000000005,
+        "pitch": 0.3380000000000001,
+        "zoom": 4.1,
+        "rotation": 0.11018579756620119,
+        "zone": 3,
+        "clip": "Run_Loop",
+        "time": 2.6263999999910594,
+        "speed": 4.699895247122709,
+        "loaded": [
+          3
+        ],
+        "draw": 210,
+        "tri": 204978,
+        "tex": 35,
+        "geo": 202,
+        "quality": 1,
+        "avatar": "female",
+        "actor": 1
+      },
+      "after": {
+        "x": 0.30218648555510685,
+        "y": 0,
+        "z": -16.97067524057532,
+        "yaw": 0.43200000000000005,
+        "pitch": 0.3380000000000001,
+        "zoom": 4.1,
+        "rotation": 0.11024765037580947,
+        "zone": 3,
+        "clip": "Idle_Loop",
+        "time": 3.374200000002981,
+        "speed": 0.00012131663958181393,
+        "loaded": [
+          3
+        ],
+        "draw": 210,
+        "tri": 204978,
+        "tex": 35,
+        "geo": 202,
+        "quality": 1,
+        "avatar": "female",
+        "actor": 1
+      }
+    },
+    "J": {
+      "x": 0.30218706650316374,
+      "y": 0,
+      "z": -16.9706699924705,
+      "yaw": 0.43200000000000005,
+      "pitch": 0.3380000000000001,
+      "zoom": 4.1,
+      "rotation": 0.11024765037580947,
+      "zone": 3,
+      "clip": "Idle_Loop",
+      "time": 4.724700000002981,
+      "speed": 0,
+      "loaded": [
+        3
+      ],
+      "draw": 255,
+      "tri": 206074,
+      "tex": 35,
+      "geo": 221,
+      "quality": 1,
+      "avatar": "female",
+      "actor": 1
+    },
+    "Graphics modes": true,
+    "Orientation and blank essays": true,
+    "360x800": {
+      "touch": true
+    },
+    "390x844": {
+      "touch": true
+    },
+    "412x915": {
+      "touch": true
+    },
+    "800x360": {
+      "touch": true
+    },
+    "844x390": {
+      "touch": true
+    },
+    "915x412": {
+      "touch": true
+    },
+    "768x1024": {
+      "touch": true
+    },
+    "1024x768": {
+      "touch": true
+    },
+    "1366x768": {
+      "touch": false
+    },
+    "1920x1080": {
+      "touch": false
+    }
+  }
+}

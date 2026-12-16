@@ -8,6 +8,7 @@ interface MaterialCardModalProps {
   onClose: () => void;
   actionLabel?: string;
   onNextCard?: () => void;
+  onRead?: () => void;
 }
 
 export const MaterialCardModal: React.FC<MaterialCardModalProps> = ({
@@ -15,10 +16,11 @@ export const MaterialCardModal: React.FC<MaterialCardModalProps> = ({
   onClose,
   actionLabel = 'Lanjutkan',
   onNextCard,
+  onRead,
 }) => {
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/60 p-3 sm:p-6 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={card.title}>
-      <div className="keraton-card relative w-full max-w-4xl max-h-[90vh] rounded-2xl flex flex-col overflow-hidden">
+      <div className="keraton-card relative w-full max-w-4xl max-h-[91dvh] rounded-2xl flex flex-col overflow-hidden">
         {/* Header Bar */}
         <div className="flex items-center justify-between px-6 pt-5 pb-2 border-b border-emas/40">
           <div>
@@ -34,7 +36,7 @@ export const MaterialCardModal: React.FC<MaterialCardModalProps> = ({
           <button
             onClick={onClose}
             className="rounded-full p-1.5 text-sogan/70 hover:bg-sogan/10 hover:text-sogan transition"
-            aria-label="Tutup"
+            autoFocus aria-label="Tutup"
           >
             <X className="w-5 h-5" />
           </button>
@@ -123,18 +125,18 @@ export const MaterialCardModal: React.FC<MaterialCardModalProps> = ({
         </div>
 
         {/* Footer Action */}
-        <div className="flex items-center justify-center gap-3 px-6 py-4 bg-krem border-t border-emas/40">
+        <div className="flex items-center justify-center gap-2 px-2 py-3 bg-krem border-t border-emas/40">
           {onNextCard ? (
             <>
               <button
-                onClick={onClose}
-                className="rounded-full border-2 border-sogan/40 px-5 py-2 text-sm font-semibold text-sogan hover:bg-sogan/10 transition"
+                onClick={onRead ?? onClose}
+                className="rounded-full border-2 border-sogan/40 px-3 py-2 text-sm font-semibold text-sogan hover:bg-sogan/10 transition"
               >
-                Tutup
+                {onRead ? "Selesai baca" : "Tutup"}
               </button>
               <button
                 onClick={onNextCard}
-                className="flex items-center gap-1.5 rounded-full bg-marun px-7 py-2.5 text-sm font-bold text-krem shadow-md hover:bg-sogan transition"
+                className="flex items-center gap-1.5 rounded-full bg-marun px-4 py-2.5 text-sm font-bold text-krem shadow-md hover:bg-sogan transition"
               >
                 <span>{actionLabel}</span>
                 <ChevronRight className="w-4 h-4" />
@@ -142,7 +144,7 @@ export const MaterialCardModal: React.FC<MaterialCardModalProps> = ({
             </>
           ) : (
             <button
-              onClick={onClose}
+              onClick={onRead ?? onClose}
               className="flex items-center gap-1.5 rounded-full bg-marun px-8 py-2.5 text-sm font-bold text-krem shadow-md hover:bg-sogan transition"
             >
               <span>{actionLabel}</span>

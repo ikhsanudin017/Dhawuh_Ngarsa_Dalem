@@ -1,0 +1,27 @@
+{
+  "pass": [
+    "Invalid save rejected",
+    "missing avatar",
+    "invalid zone",
+    "missing texture",
+    "WebGL context loss signalled",
+    "Selection restored after reload",
+    "Unavailable storage keeps the session in memory",
+    "Blocked GPU allocation returns to lobby"
+  ],
+  "unhandled": [],
+  "injected": [
+    {
+      "id": "missing avatar",
+      "text": "Permainan belum bisa dimuat\nGagal membuka female.glb. fetch for \"http://127.0.0.1:4191/models/characters/female.glb\" responded with 404: Not Found\nMuat ulang\nMenu Utama"
+    },
+    {
+      "id": "invalid zone",
+      "text": "Permainan belum bisa dimuat\nGagal membuka 04_keraton.glb. Unexpected token 'w', \"wrong-model\" is not valid JSON\nMuat ulang\nMenu Utama"
+    },
+    {
+      "id": "missing texture",
+      "text": "Permainan belum bisa dimuat\nGagal membuka 04_keraton.glb. Tekstur gagal dimuat • /models/environments/textures/pathN_6085d5be80.jpg\nMuat ulang\nMenu Utama"
+    }
+  ]
+}

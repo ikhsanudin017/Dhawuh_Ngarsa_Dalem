@@ -1,0 +1,19 @@
+- `stone`, `path`, `patio`, `sand` dan `grass` berasal dari [Stone Floor](https://polyhaven.com/a/stone_floor), [Pavement 02](https://polyhaven.com/a/pavement_02), [Patio Tiles](https://polyhaven.com/a/patio_tiles), [Sand 01](https://polyhaven.com/a/sand_01) dan [Grass Ground](https://polyhaven.com/a/grass_ground). `grain` merupakan olahan pasir dan derau untuk aspal.
+
+- Permukaan kayu, genteng dan plester memakai [Dark Wood](https://polyhaven.com/a/dark_wood), [Fine Grained Wood](https://polyhaven.com/a/fine_grained_wood), [Clay Roof Tiles](https://polyhaven.com/a/clay_roof_tiles) serta [Painted Plaster Wall](https://polyhaven.com/a/painted_plaster_wall).
+
+- Dedaunan dan batang memakai turunan [Pachira Aquatica 01](https://polyhaven.com/a/pachira_aquatica_01), [Tree Small 02](https://polyhaven.com/a/tree_small_02) dan [Grass Medium 01](https://polyhaven.com/a/grass_medium_01). Langit Blender memakai [Kloofendal 48d Partly Cloudy Pure Sky](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky).
+
+[Blangkon](https://sketchfab.com/3d-models/blangkon-85a380fe76ad4e9994d7932d0870336f) oleh [harimurti](https://sketchfab.com/harimurti), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Penutup kepala diadaptasi untuk karakter Abdi Dalem proyek ini. Nama pembuat, sumber dan lisensi tercantum di metadata GLB lokal. Pertahankan kredit, tautan sumber dan lisensi serta keterangan perubahan saat menggunakan turunannya.
+
+Universal Base Characters [Standard] dan Universal Animation Library [Standard] oleh [Quaternius](https://quaternius.com/), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), sesuai berkas lisensi lokal `License_Standard.txt` dan `License.txt`. Master dan zona 04 menyertakan salinan referensi karakter yang sudah ada. Semua GLB lingkungan mengecualikan karakter.
+
+- Model perempuan memanfaatkan bentuk tangan dari **Universal Base Characters [Standard]** perempuan, kaki dan gaya wajah dari tokoh proyek, pengerjaan ulang siluet, kebaya, rambut, hiasan dan penyesuaian rig lokal. Kedua karakter memakai atlas asli proyek yang memuat bagian tekstur turunan blangkon, termasuk pada bagian atlas yang tidak digunakan oleh model perempuan. Pengolahan blangkon meliputi retopologi, penyesuaian bentuk, UV, lipatan, mondolan dan pembobotan. Animasi jog Quaternius disesuaikan untuk langkah pendek, gerak kain dan pijakan. Kredit dan lisensi di atas tetap menyertai paket.
+
+- [Kebaya Labuh Batik 2](https://sketchfab.com/3d-models/kebaya-labuh-batik-2-2be058d5ee7c4fdca4b09b9ca4659cb8) oleh eeelabvisual berlisensi [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) menjadi acuan bentuk. Geometri dan materi model itu tidak ikut dalam paket.
+
+Tekstur Poly Haven berlisensi CC0. https://polyhaven.com/license
+
+Gamelan angka 1 Kraton Ngayogyakarta oleh RTB45. https://commons.wikimedia.org/wiki/File:Gamelan_angka_1_Kraton_Ngayogyakarta.ogg • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ • Versi web dikonversi dari stereo ke mono dalam Ogg Opus.
+
+Lisensi pustaka dan ikon tersedia di /THIRD_PARTY.txt.

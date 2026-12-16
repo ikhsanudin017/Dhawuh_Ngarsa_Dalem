@@ -1,0 +1,416 @@
+.adventure {
+  --ink: #3e2723;
+  --gold: #c8a24a;
+  --cream: #faf3df;
+  --green: #1e5631;
+  --red: #8b261d;
+  --pad: clamp(13px, 2.4vw, 35px);
+  --y: max(env(safe-area-inset-top), var(--pad));
+  --x: max(var(--pad), env(safe-area-inset-left), env(safe-area-inset-right));
+  --b: max(var(--pad), env(safe-area-inset-bottom));
+  font:
+    500 16px/1.48 system-ui,
+    sans-serif;
+  color: var(--ink);
+}
+.adventure button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  font:
+    700 15px/1.18 system-ui,
+    sans-serif;
+  min-height: 45px;
+  color: var(--ink);
+  background: #fffaf0;
+  border: 1px solid #bf9957;
+  border-radius: 25px;
+  padding: 9px 18px;
+  transition:
+    background 0.15s,
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.adventure button:focus-visible {
+  outline: 3px solid #e9a625;
+  outline-offset: 3px;
+}
+.adventure button svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.adventure button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.adventure button:not(:disabled):active {
+  transform: translateY(1px);
+}
+@media (hover: hover) {
+  .adventure .loading button:not(:disabled):hover {
+    background: #f3e1b8;
+    box-shadow: 0 2px 9px #29150940;
+  }
+  .adventure .primary:not(:disabled):hover {
+    background: #a93026;
+  }
+  .adventure .hud button:not(.primary):hover {
+    background: #58382b;
+  }
+}
+.adventure .primary {
+  color: #fffaec;
+  border: 2px solid #dfb55d;
+  background: var(--red);
+  box-shadow:
+    inset 0 0 0 2px #691913,
+    0 3px 0 #4a1c15,
+    0 4px 10px #311d1633;
+}
+.adventure .primary svg {
+  color: #ffe3a1;
+}
+.adventure .hud button:not(.primary) {
+  background: #35211df5;
+  color: var(--cream);
+  border: 1.5px solid var(--gold);
+  box-shadow:
+    0 3px 10px #2d100940,
+    inset 0 0 0 3px #fff0bc12;
+}
+.adventure .hud svg {
+  color: #f0c876;
+}
+.adventure #game,
+.adventure .hud,
+.adventure #look,
+.adventure .loading {
+  position: absolute;
+  inset: 0;
+}
+.adventure #game {
+  background: #3e2723;
+  overflow: hidden;
+}
+.adventure #game canvas {
+  display: block;
+}
+.adventure .hud {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
+}
+.adventure #look,
+.adventure .hud button,
+.adventure #stick {
+  pointer-events: auto;
+  touch-action: none;
+}
+.adventure .hud button {
+  font-size: 14px;
+}
+.adventure .corner,
+.adventure .progress,
+.adventure .prompt,
+.adventure #waypoint {
+  position: absolute;
+}
+.adventure .corner {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.adventure .tl,
+.adventure .tr,
+.adventure #waypoint {
+  top: var(--y);
+}
+.adventure .tl,
+.adventure .bl,
+.adventure .progress {
+  left: var(--x);
+}
+.adventure .tr,
+.adventure .br {
+  right: var(--x);
+}
+.adventure .bl,
+.adventure .br {
+  bottom: var(--b);
+}
+.adventure .tr button,
+.adventure .br button:first-child,
+.adventure .tl button {
+  padding: 10px;
+  min-width: 46px;
+}
+.adventure .tl button {
+  padding-inline: 16px;
+}
+.adventure .location,
+.adventure .desktopHint,
+.adventure .tip {
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 1px 4px #120803;
+  background: #251812bd;
+  border-radius: 14px;
+  padding: 8px 14px;
+}
+.adventure .location {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.adventure .progress {
+  top: calc(var(--y) + 54px);
+}
+.adventure .progress button {
+  font-size: 13px;
+  min-height: 36px;
+  padding: 6px 12px;
+}
+.adventure #waypoint {
+  left: 50%;
+  transform: translateX(-50%);
+  border: 2px solid #e7bf64;
+  box-shadow:
+    0 4px 12px #0003,
+    inset 0 0 0 3px #35211d,
+    inset 0 0 0 4px #ca9c4e88;
+  border-radius: 17px;
+  text-align: left;
+  min-width: 303px;
+  max-width: 40vw;
+  justify-content: flex-start;
+  padding: 10px 23px 10px 14px;
+  gap: 14px;
+}
+.adventure #waypoint small,
+.adventure #waypoint strong {
+  display: block;
+}
+.adventure #waypoint small {
+  color: #f7cf82;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.adventure #waypoint strong {
+  font-size: 16px;
+  line-height: 1.22;
+}
+.adventure #pointer {
+  display: grid;
+  place-items: center;
+  border: 1px solid #f1c675;
+  color: #e7b552;
+  border-radius: 50%;
+  flex: 0 0 38px;
+  height: 38px;
+}
+.adventure #pointer svg {
+  width: 24px;
+  height: 24px;
+}
+.adventure #stick,
+.adventure #sprint {
+  display: none;
+}
+.adventure .prompt {
+  bottom: calc(var(--b) + 5px);
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+.adventure .tip {
+  font-size: 13px;
+}
+.adventure .prompt b {
+  padding: 2px 5px;
+  background: var(--cream);
+  color: var(--red);
+  border-radius: 4px;
+}
+.adventure .loading,
+.adventure .toast {
+  z-index: 9;
+  background: #301a13;
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  flex-direction: column;
+  gap: 15px;
+}
+.adventure .loading > svg {
+  animation: journeySpin 1.6s linear infinite;
+  color: #f4c26b;
+}
+@keyframes journeySpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.adventure .toast {
+  position: fixed;
+  bottom: 12vh;
+  left: 50%;
+  translate: -50%;
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  pointer-events: none;
+}
+@media (max-width: 1040px) {
+  .adventure .location,
+  .adventure .tip,
+  .adventure .progress span {
+    display: none;
+  }
+  .adventure .desktopHint {
+    font-size: 11px;
+  }
+}
+@media (pointer: coarse), (any-pointer: coarse) {
+  .adventure .desktopHint,
+  .adventure .prompt b {
+    display: none;
+  }
+  .adventure #stick {
+    display: grid;
+    place-items: center;
+    background: #39251f75;
+    border: 2px solid #f8dc9cc9;
+    box-shadow:
+      inset 0 0 0 7px #fff2cb1f,
+      0 4px 16px #26140833;
+    width: clamp(100px, 15vmin, 145px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    margin: 0 0 10px 10px;
+  }
+  .adventure #stick i {
+    display: block;
+    border-radius: 50%;
+    width: 44%;
+    aspect-ratio: 1;
+    background: #f9e8bc;
+    border: 3px solid #bb8f46;
+    box-shadow: 0 3px 7px #31110255;
+    transform: translate(var(--jx, 0), var(--jy, 0));
+  }
+  .adventure #sprint {
+    display: flex;
+    border-radius: 50%;
+    width: 66px;
+    height: 66px;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .adventure #sprint[data-on="true"] {
+    background: var(--green);
+    outline: 2px solid #ffe8ab;
+  }
+  .adventure .br {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .adventure .br button span,
+  .adventure .tip,
+  .adventure .desktopHint {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .adventure .tl span,
+  .adventure .br span {
+    display: none;
+  }
+  .adventure .tl button,
+  .adventure .tr button,
+  .adventure .br button {
+    padding: 8px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .adventure .tr {
+    flex-direction: column-reverse;
+    gap: 6px;
+  }
+  .adventure #waypoint {
+    min-width: 0;
+    width: calc(100% - 2 * var(--x) - 104px);
+    max-width: 300px;
+    padding: 9px;
+    gap: 7px;
+    border-radius: 13px;
+  }
+  .adventure #waypoint small {
+    font-size: 10.8px;
+  }
+  .adventure #waypoint strong {
+    font-size: 13px;
+  }
+  .adventure #pointer {
+    flex-basis: 29px;
+    height: 29px;
+  }
+  .adventure #pointer svg {
+    width: 18px;
+  }
+  .adventure .progress {
+    top: calc(var(--y) + 51px);
+  }
+  .adventure .progress button {
+    font-size: 11px;
+    padding: 3px 5px;
+    min-width: 44px;
+    flex-direction: column;
+    gap: 0;
+  }
+  .adventure .progress svg {
+    width: 14px;
+  }
+  .adventure .desktopHint {
+    display: none;
+  }
+  .adventure .prompt {
+    font-size: 13px !important;
+    max-width: 42vw;
+    white-space: normal;
+    padding: 8px 12px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .adventure {
+    --pad: 12px;
+  }
+  .adventure .tr {
+    flex-direction: row;
+  }
+  .adventure .bl {
+    bottom: var(--b);
+  }
+  .adventure #stick {
+    width: 97px;
+    margin: 0 0 0 8px;
+  }
+  .adventure #waypoint {
+    min-width: 0;
+    padding: 8px 13px;
+    max-width: 44vw;
+  }
+  .adventure #waypoint strong {
+    font-size: 14px;
+  }
+  .adventure #waypoint small {
+    font-size: 11px;
+  }
+}

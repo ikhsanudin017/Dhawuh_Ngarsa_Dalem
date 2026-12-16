@@ -1,0 +1,58 @@
+{
+  "passed": {
+    "A": true,
+    "B": {
+      "x": 0,
+      "y": 0,
+      "z": -21,
+      "yaw": 0,
+      "pitch": 0.23,
+      "zoom": 4.1,
+      "rotation": 0,
+      "zone": 3,
+      "clip": "Idle_Loop",
+      "time": 0.8788999999910595,
+      "speed": 0,
+      "loaded": [
+        3
+      ],
+      "draw": 260,
+      "tri": 203308,
+      "tex": 35,
+      "geo": 210,
+      "quality": 1,
+      "avatar": "male",
+      "actor": 1
+    },
+    "D": {
+      "changes": 3,
+      "score": 20
+    },
+    "E": true,
+    "F": {
+      "scores": [
+        60,
+        20,
+        10,
+        10
+      ],
+      "rank": "Juru Peta Keraton"
+    },
+    "G": true,
+    "H": {
+      "total": 100,
+      "pose": {
+        "x": -17.376427715127935,
+        "y": 0,
+        "z": -7.567012144103948,
+        "yaw": 2.7144937624855996,
+        "pitch": 0.23,
+        "zoom": 4.1,
+        "rotation": 2.7847421700826716
+      }
+    },
+    "Shared device": true
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -1,58 +1,373 @@
-import React, { useState } from 'react';
-import { ArrowRight, BookOpen, Check, ChevronDown, Compass, Play, X } from 'lucide-react';
-import { AVATAR_OPTIONS, VEHICLE_OPTIONS } from '../../data/avatars';
-import { MATERIAL_CARDS } from '../../data/materials';
-import { useGameStore } from '../../store/useGameStore';
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowRight,
+  BookOpen,
+  Check,
+  ChevronDown,
+  Compass,
+  Play,
+  X,
+  UsersRound,
+} from "lucide-react";
+import { AVATAR_OPTIONS } from "../../data/avatars";
+import { MATERIAL_CARDS } from "../../data/materials";
+import {
+  useGameStore,
+  register,
+  switchStudent,
+  show,
+  openCard,
+  set,
+  update,
+  type Avatar,
+} from "../../store/useGameStore";
+import { onboarding } from "../../store/locale";
+import {
+  avatarOK,
+  classOK,
+  nameOK,
+  normalize,
+  siteKey,
+} from "../../store/students";
+import { report } from "../../game/lesson";
 
-interface LobbyMenuProps {
-  onStartJourney: () => void;
+export function AvatarChoices({
+  value,
+  choose,
+}: {
+  value: Avatar;
+  choose: (a: Avatar) => void;
+}) {
+  const t = onboarding(useGameStore((s) => s.student?.language));
+  return (
+    <div
+      className="lobby-choice-list student-choice"
+      role="group"
+      aria-label={t.select}
+    >
+      {(["male", "female"] as const).map((id) => {
+        const opt = AVATAR_OPTIONS.find(
+          (a) => a.id === (id === "male" ? "abdi-pasukan" : "putri-kebaya"),
+        )!;
+        return (
+          <button
+            type="button"
+            key={id}
+            aria-pressed={value === id}
+            onClick={() => choose(id)}
+            className={value === id ? "active" : ""}
+          >
+            <span
+              className="lobby-choice-color"
+              style={{ background: opt.shirtColor }}
+            />
+            <span>
+              <strong>{t[id]}</strong>
+            </span>
+            {value === id && <Check size={18} />}
+          </button>
+        );
+      })}
+    </div>
+  );
 }
-
-export const LobbyMenu: React.FC<LobbyMenuProps> = ({ onStartJourney }) => {
-  const {
-    selectedAvatarId, selectedVehicle, visitedPoints, setSelectedAvatarId,
-    setSelectedVehicle, setScreen, openMaterialFromLobby,
-  } = useGameStore();
-  const [showSettings, setShowSettings] = useState(false);
-  const [showLessons, setShowLessons] = useState(false);
-  const selectedAvatar = AVATAR_OPTIONS.find((a) => a.id === selectedAvatarId) || AVATAR_OPTIONS[0];
-
+export function LobbyMenu({
+  onStartJourney,
+  busy,
+}: {
+  onStartJourney: () => void;
+  busy: boolean;
+}) {
+  const { data, student, profiles, imports } = useGameStore();
+  const t = onboarding(student?.language);
+  const [name, setName] = useState(student?.name ?? "");
+  const [grade, setGrade] = useState(student?.classroom ?? "");
+  // Only an unconfirmed change of student may have an independent form draft.
+  const [newAvatar, setNewAvatar] = useState<Avatar>();
+  const [source, setSource] = useState("");
+  const [greeting, setGreeting] = useState(student?.name ?? "");
+  const [validate, check] = useState(false);
+  const [lessons, expand] = useState(false);
+  const panel = useRef<HTMLDialogElement>(null);
+  const catalog = useRef<HTMLElement>(null);
+  const locked = useRef(false);
+  const n = normalize(name),
+    c = normalize(grade);
+  const nameError = !n
+    ? t.validation.nameRequired
+    : !nameOK(n)
+      ? t.validation.nameInvalid
+      : "";
+  const classError = !c
+    ? t.validation.classRequired
+    : !classOK(c)
+      ? t.validation.classInvalid
+      : "";
+  const continuing = student && student.name === n && student.classroom === c;
+  const changing = student && !continuing;
+  const avatar = (changing && newAvatar) || data.avatar;
+  function choose(value: Avatar) {
+    if (changing) setNewAvatar(value);
+    else update({ avatar: value });
+  }
+  const visitedPoints = continuing ? data.visited : [];
+  useEffect(() => {
+    const timer = setTimeout(() => setGreeting(nameError ? "" : n), 420);
+    return () => clearTimeout(timer);
+  }, [nameError, n]);
+  useEffect(() => {
+    if (!busy) locked.current = false;
+  }, [busy]);
+  useEffect(() => {
+    if (lessons) catalog.current?.scrollIntoView({ block: "start" });
+  }, [lessons]);
+  function enter(destination: "play" | "menu" | number) {
+    if (busy || locked.current) return;
+    check(true);
+    if (nameError || classError || !avatarOK(avatar)) {
+      document
+        .getElementById(nameError ? "student-name" : "student-class")
+        ?.focus();
+      return;
+    }
+    if (student && !continuing && !window.confirm(t.changed)) return;
+    if (source && !window.confirm(t.consent)) return;
+    locked.current = true;
+    if (register(name, grade, avatar, source)) {
+      if (destination === "play") {
+        onStartJourney();
+        return;
+      }
+      set({ mode: "world" });
+      if (destination === "menu") show("menu");
+      else openCard(destination);
+    }
+    locked.current = false;
+  }
+  function switchTo(id: string) {
+    if (student && id === student.id) {
+      setName(student.name);
+      setGrade(student.classroom);
+      setNewAvatar(undefined);
+      check(false);
+    }
+    if (id !== student?.id && !window.confirm(id ? t.confirm : t.other)) return;
+    panel.current?.close();
+    switchStudent(id);
+    requestAnimationFrame(() =>
+      document.getElementById("student-name")?.focus(),
+    );
+  }
   return (
     <main className="lobby-page custom-scroll">
-      <div className="lobby-topline"><span>DHAWUH NGARSA DALEM</span><span>Matematika Kelas VI · Etnomatematika Yogyakarta</span></div>
+      <div className="lobby-topline">
+        <span>DHAWUH NGARSA DALEM</span>
+        <span>{t.subject}</span>
+      </div>
       <section className="lobby-hero" aria-labelledby="lobby-title">
-        <div className="lobby-hero-image" role="img" aria-label="Sepasang tokoh Jawa mengenakan beskap dan kebaya di pendopo Kraton Yogyakarta" />
+        <div className="lobby-hero-image" role="img" aria-label={t.preview} />
         <div className="lobby-hero-content">
-          <span className="lobby-eyebrow">Petualangan skala ing Kraton Yogyakarta</span>
-          <h1 id="lobby-title">Dhawuh<br /><em>Ngarsa Dalem</em></h1>
-          <p>Jelajahi Sumbu Filosofi, temukan tujuh titik belajar, dan pecahkan tantangan matematika sepanjang perjalanan.</p>
-          <div className="lobby-actions">
-            <button className="lobby-primary" onClick={onStartJourney}><Play size={18} fill="currentColor" /> Mulai Perjalanan <ArrowRight size={17} /></button>
-            <button className="lobby-text-button" onClick={() => setScreen('how-to-play')}>Cara bermain <ArrowRight size={16} /></button>
+          <span className="lobby-eyebrow">{t.subtitle}</span>
+          <h1 id="lobby-title">
+            Dhawuh
+            <br />
+            <em>Ngarsa Dalem</em>
+          </h1>
+          <p className="student-greeting" aria-live="polite">
+            {greeting ? (
+              <strong>{t.greeting(greeting)}</strong>
+            ) : (
+              <>
+                <strong>{t.welcome}</strong> {t.description}
+              </>
+            )}
+          </p>
+          <form
+            className="student-form"
+            autoComplete="off"
+            noValidate
+            onSubmit={(e) => {
+              e.preventDefault();
+              enter("play");
+            }}
+          >
+            <AvatarChoices value={avatar} choose={choose} />
+            {validate && !avatarOK(avatar) && (
+              <span role="alert">{t.validation.avatar}</span>
+            )}
+            <div className="identity-inputs">
+              <label>
+                {t.nameLabel}
+                <input
+                  id="student-name"
+                  required
+                  maxLength={80}
+                  placeholder={t.namePlaceholder}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  aria-invalid={validate && !!nameError}
+                  aria-describedby="name-error"
+                  autoCapitalize="words"
+                  enterKeyHint="next"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+                      e.preventDefault();
+                      document.getElementById("student-class")?.focus();
+                    }
+                  }}
+                />
+                <span id="name-error" role="alert">
+                  {validate && nameError}
+                </span>
+              </label>
+              <label>
+                {t.classLabel}
+                <input
+                  id="student-class"
+                  required
+                  maxLength={24}
+                  placeholder={t.classPlaceholder}
+                  value={grade}
+                  onChange={(e) => setGrade(e.target.value)}
+                  aria-invalid={validate && !!classError}
+                  aria-describedby="class-error"
+                  autoCapitalize="characters"
+                  enterKeyHint="go"
+                />
+                <span id="class-error" role="alert">
+                  {validate && classError}
+                </span>
+              </label>
+            </div>
+            {!student && imports.length > 0 && (
+              <label className="import-label">
+                {t.migrate}
+                <select
+                  value={source}
+                  onChange={(e) => {
+                    setSource(e.target.value);
+                    const s = imports.find((p) => p.key === e.target.value);
+                    if (s) choose(s.snapshot.data.avatar);
+                  }}
+                >
+                  <option value="">{t.empty}</option>
+                  {imports.map((v) => (
+                    <option key={v.key} value={v.key}>
+                      {t.mine} · {v.key === siteKey ? t.site : t.prototype} ·{" "}
+                      {report(v.snapshot.data.answers).total}/100
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            <div className="lobby-actions">
+              <button type="submit" disabled={busy} className="lobby-primary">
+                <Play size={18} fill="currentColor" />{" "}
+                {continuing && data.entered ? t.resume : t.startAdventure}{" "}
+                <ArrowRight size={17} />
+              </button>
+              <button
+                type="button"
+                className="lobby-text-button"
+                onClick={() => show("how-to-play")}
+              >
+                {t.help} <ArrowRight size={16} />
+              </button>
+            </div>
+          </form>
+          <div className="lobby-progress">
+            <span className="lobby-progress-line">
+              <span style={{ width: (visitedPoints.length / 7) * 100 + "%" }} />
+            </span>
+            <span>
+              {visitedPoints.length} {t.points}
+            </span>
           </div>
-          <div className="lobby-progress"><span className="lobby-progress-line"><span style={{ width: `${visitedPoints.length / 7 * 100}%` }} /></span><span>{visitedPoints.length} dari 7 titik dijelajahi</span></div>
-          <nav className="lobby-nav" aria-label="Menu utama">
-            <button onClick={() => setShowLessons((v) => !v)} aria-expanded={showLessons}><BookOpen size={18} /><span>Materi belajar</span><ChevronDown size={15} className={showLessons ? 'rotate-180' : ''} /></button>
-            <button onClick={() => setScreen('quiz-menu')}><Compass size={18} /><span>Latihan soal</span><ArrowRight size={15} /></button>
-            <button onClick={() => setShowSettings(true)}><span className="lobby-avatar-dot" /><span>Karakter: {selectedAvatar.name}</span><ArrowRight size={15} /></button>
+          <nav className="lobby-nav" aria-label={t.menu}>
+            <button onClick={() => expand(!lessons)} aria-expanded={lessons}>
+              <BookOpen size={18} />
+              <span>{t.lessons}</span>
+              <ChevronDown size={15} className={lessons ? "rotate-180" : ""} />
+            </button>
+            <button onClick={() => enter("menu")}>
+              <Compass size={18} />
+              <span>{t.exam}</span>
+              <ArrowRight size={15} />
+            </button>
+            {!!Object.keys(profiles).length && (
+              <button onClick={() => panel.current?.showModal()}>
+                <UsersRound size={18} />
+                <span>{t.profile}</span>
+              </button>
+            )}
           </nav>
         </div>
       </section>
-      {showLessons && <section className="lobby-lessons" aria-label="Daftar materi">
-        <div className="lobby-section-heading"><span>Jelajahi materi</span><small>Ikuti urutan perjalanan atau pilih langsung</small></div>
-        <div className="lobby-lesson-list">{MATERIAL_CARDS.map((card) => <button key={card.id} onClick={() => openMaterialFromLobby(card.id)}><span className="lobby-lesson-number">{String(card.pointNumber).padStart(2, '0')}</span><span>{card.shortTitle}</span>{visitedPoints.includes(card.pointNumber) ? <Check size={17} /> : <ArrowRight size={17} />}</button>)}</div>
-        <div className="lobby-more-links"><button onClick={() => setScreen('summary')}>Rangkuman</button><button onClick={() => setScreen('glossary')}>Glosarium</button><button onClick={() => setScreen('biodata')}>Biodata penyusun</button></div>
-      </section>}
-      {showSettings && <div className="lobby-overlay" onClick={() => setShowSettings(false)}>
-        <section className="lobby-settings custom-scroll" role="dialog" aria-modal="true" aria-label="Pilih karakter dan kendaraan" onClick={(e) => e.stopPropagation()}>
-          <div className="lobby-settings-head"><div><small>SIAPKAN PERJALANAN</small><h2>Pilih karakter & kendaraan</h2></div><button aria-label="Tutup" onClick={() => setShowSettings(false)}><X size={20} /></button></div>
-          <h3>Karakter</h3>
-          <div className="lobby-choice-list">{AVATAR_OPTIONS.map((avatar) => <button key={avatar.id} onClick={() => setSelectedAvatarId(avatar.id)} className={selectedAvatarId === avatar.id ? 'active' : ''}><span className="lobby-choice-color" style={{ background: avatar.shirtColor }} /><span><strong>{avatar.name}</strong><small>{avatar.description}</small></span>{selectedAvatarId === avatar.id && <Check size={18} />}</button>)}</div>
-          <h3>Kendaraan</h3>
-          <div className="lobby-vehicle-list">{VEHICLE_OPTIONS.map((vehicle) => <button key={vehicle.id} onClick={() => setSelectedVehicle(vehicle.id)} className={selectedVehicle === vehicle.id ? 'active' : ''}>{vehicle.name}</button>)}</div>
-          <button className="lobby-primary lobby-done" onClick={() => setShowSettings(false)}>Selesai <Check size={18} /></button>
+      {lessons && (
+        <section
+          className="lobby-lessons"
+          ref={catalog}
+          aria-label="Daftar materi"
+        >
+          <div className="lobby-section-heading">
+            <span>Jelajahi materi</span>
+            <small>Ikuti urutan perjalanan atau pilih langsung</small>
+          </div>
+          <div className="lobby-lesson-list">
+            {MATERIAL_CARDS.map((card, i) => (
+              <button key={card.id} onClick={() => enter(i)}>
+                <span className="lobby-lesson-number">
+                  {String(card.pointNumber).padStart(2, "0")}
+                </span>
+                <span>{card.title}</span>
+                {continuing && data.read.includes(i) ? (
+                  <Check size={17} />
+                ) : (
+                  <ArrowRight size={17} />
+                )}
+              </button>
+            ))}
+          </div>
+          <div className="lobby-more-links">
+            <button onClick={() => show("summary")}>Rangkuman</button>
+            <button onClick={() => show("glossary")}>Glosarium</button>
+            <button onClick={() => show("biodata")}>Biodata penyusun</button>
+          </div>
         </section>
-      </div>}
+      )}
+      <dialog
+        className="lobby-settings student-panel custom-scroll"
+        ref={panel}
+        aria-label={t.choose}
+      >
+        <div className="lobby-settings-head">
+          <div>
+            <small>{t.local}</small>
+            <h2>{t.profile}</h2>
+          </div>
+          <button aria-label={t.close} onClick={() => panel.current?.close()}>
+            <X />
+          </button>
+        </div>
+        {Object.values(profiles).map(({ student: s, progress }) => (
+          <button
+            className="student-row"
+            key={s.id}
+            onClick={() => switchTo(s.id)}
+          >
+            <span>
+              {s.name} · {s.classroom} · {report(progress.answers).total}/100{" "}
+              <small>#{s.id.slice(-4)}</small>
+            </span>
+            <strong>{t.continue}</strong>
+          </button>
+        ))}
+        {student && (
+          <button className="lobby-primary mt-5" onClick={() => switchTo("")}>
+            {t.fresh}
+          </button>
+        )}
+      </dialog>
     </main>
   );
-};
+}

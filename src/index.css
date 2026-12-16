@@ -45,7 +45,7 @@ button { cursor: pointer; }
 .lobby-topline span:first-child { font-family: Georgia, serif; font-weight: 800; letter-spacing: .19em; }
 .lobby-topline span:last-child { letter-spacing: .05em; }
 .lobby-hero { position: relative; isolation: isolate; max-width: 1360px; min-height: min(64vh, 670px); margin: auto; display: flex; align-items: center; overflow: hidden; }
-.lobby-hero-image { position: absolute; inset: 0; z-index: -2; background: url('/images/lobby-kraton.png') center center / cover no-repeat; }
+.lobby-hero-image { position: absolute; inset: 0; z-index: -2; background: url('/images/lobby-kraton.webp') center center / cover no-repeat; }
 .lobby-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(250,239,211,.42) 0%, rgba(250,239,211,.1) 43%, transparent 65%); }
 .lobby-hero-content { width: min(52%, 640px); padding: 62px clamp(28px, 5.5vw, 82px); }
 .lobby-eyebrow { display: inline-block; margin-bottom: 19px; color: #773b2b; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }

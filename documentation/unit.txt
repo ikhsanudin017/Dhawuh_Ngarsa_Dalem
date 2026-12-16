@@ -1,0 +1,28 @@
+
+> dhawuh-ngarsa-dalem@1.0.0 test
+> tsx --test tests/*.test.ts
+
+✔ Keyboard and joystick direction, intensity and dead zone (4.1354ms)
+✔ Playable GLB meshes, skins, atlas and named animations (7.1384ms)
+✔ Frame-rate independent movement, rising steps, gravity, landmark collision (21.1461ms)
+✔ Continuous travel through all six seams on the actual centreline (20.0869ms)
+✔ Real controller reaches all 7 triggers in order across multiple dt values (36.9984ms)
+✔ Ordered stations, actual keys and shuffled choices (1.1993ms)
+✔ Isian units, separators and malformed answers (1.3364ms)
+✔ Essays, ambiguous reasoning, partial credit and missing units (2.564ms)
+✔ Score bounds and rank independent of accuracy (1.5752ms)
+✔ Switch, drafts, repeats, empty U1/U2 Next and persistence (11.4195ms)
+✔ Invalid saves, old schema, corrupt positions and unknown station ids (0.5621ms)
+✔ Identitas, satu nama, tanda baca dan kelas (12.6695ms)
+✔ Kunci situs lama dan pilihan di bank v02 sama (11.1779ms)
+✔ Prototipe hanya ditawarkan untuk impor. Versi asing dan data rusak tetap utuh (2.4145ms)
+✔ Ganti siswa, ganti avatar dan pemulihan draf terpisah (9.0153ms)
+✔ Tujuh berkas lingkungan dan 33 tekstur lokal tersedia (52.702ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 574.1882
