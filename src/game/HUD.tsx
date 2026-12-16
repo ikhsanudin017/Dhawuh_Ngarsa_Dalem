@@ -19,13 +19,16 @@ import {
   set,
   lobby,
 } from "../store/useGameStore";
-import { stations, guideTo } from "./physics";
+import { guideTo } from "./physics";
+import { MATERIAL_CARDS } from "../data/materials";
+import { tr } from "../i18n";
 import { centerView } from "./input";
 import { bank, report } from "./lesson";
 export function HUD() {
   const s = useGame(),
     dest = destination(s),
     stats = report(s.data.answers);
+  const t = (text: string) => tr(text, s.language);
   function guide() {
     if (s.guide) return halt();
     if (dest < 0)
@@ -35,16 +38,16 @@ export function HUD() {
     else
       set({
         notice:
-          "Jalur belum ditemukan. Bergeser sedikit atau gunakan tombol kembali ke titik awal di menu jeda.",
+          t("Jalur belum ditemukan. Bergeser sedikit atau gunakan tombol kembali ke titik awal di menu jeda."),
       });
   }
   return (
     <div className="hud">
       <div id="look" aria-hidden="true" />
       <div className="corner tl">
-        <button aria-label="Lobi" onClick={lobby}>
+        <button aria-label={t("Lobi")} onClick={lobby}>
           <House />
-          <span>Lobi</span>
+          <span>{t("Lobi")}</span>
         </button>
         <div className="location">
           <MapPin size={16} />
@@ -54,7 +57,7 @@ export function HUD() {
       <button
         id="waypoint"
         onClick={guide}
-        title="Ketuk untuk mengikuti arah atau berhenti"
+        title={t("Ketuk untuk mengikuti arah atau berhenti")}
       >
         <span id="pointer">
           <Navigation2 fill="currentColor" />
@@ -63,35 +66,35 @@ export function HUD() {
           {dest >= 0 ? (
             <>
               <small>
-                Titik {dest + 1} dari 7 · <span id="meters" />
+                {t("Titik")} {dest + 1} {t("dari")} 7 · <span id="meters" />
               </small>
-              <strong>{stations[dest].title}</strong>
+              <strong>{t(MATERIAL_CARDS[dest].title)}</strong>
             </>
           ) : (
             <>
-              <small>{stats.rank}</small>
+              <small>{t(stats.rank)}</small>
               <strong>
                 {stats.next < 0
-                  ? "Lihat hasil"
-                  : "Lanjutkan soal " + bank[stats.next].id}
+                  ? t("Lihat hasil")
+                  : t("Lanjutkan") + " " + t("soal") + " " + bank[stats.next].id}
               </strong>
             </>
           )}
         </div>
       </button>
       <div className="corner tr">
-        <button aria-label="Ganti tokoh" onClick={() => show("avatar")}>
+        <button aria-label={t("Ganti tokoh")} onClick={() => show("avatar")}>
           <UsersRound />
         </button>
-        <button aria-label="Jeda" onClick={() => show("pause")}>
+        <button aria-label={t("Jeda")} onClick={() => show("pause")}>
           <Pause fill="currentColor" />
         </button>
       </div>
       <div className="progress">
-        <button aria-label="Menu soal" onClick={() => show("menu")}>
+        <button aria-label={t("Menu soal")} onClick={() => show("menu")}>
           <Star size={17} fill="#f6cd65" />
           {stats.total} / 100{" "}
-          <span>· {Object.keys(s.data.answers).length}/22 soal</span>
+          <span>· {Object.keys(s.data.answers).length}/22 {t("soal")}</span>
         </button>
       </div>
       <div className="corner bl">
@@ -99,24 +102,24 @@ export function HUD() {
           <i />
         </div>
         <div className="desktopHint">
-          WASD / ↑ ↓ ← →　 Jalan　 ·　 Shift　 Lari
+          WASD / ↑ ↓ ← →　 {t("Jalan")}　 ·　 Shift　 {t("Lari")}
           <br />
-          Seret untuk melihat　 ·　 Roda untuk zoom
+          {t("Seret untuk melihat")}　 ·　 {t("Roda untuk zoom")}
         </div>
       </div>
       <div className="corner br">
         <div className="rightBtns">
-          <button aria-label="Luruskan kamera" onClick={centerView}>
+          <button aria-label={t("Luruskan kamera")} onClick={centerView}>
             <Focus />
           </button>
-          <button aria-label="Baca materi" onClick={() => show("list")}>
+          <button aria-label={t("Baca materi")} onClick={() => show("list")}>
             <BookOpen />
-            <span>Baca materi</span>
+            <span>{t("Baca materi")}</span>
           </button>
         </div>
-        <button id="sprint" aria-label="Tahan untuk lari">
+        <button id="sprint" aria-label={t("Tahan untuk lari")}>
           <Footprints />
-          Lari
+          {t("Lari")}
         </button>
       </div>
       {s.near >= 0 && !s.guide ? (
@@ -126,15 +129,15 @@ export function HUD() {
           onClick={() => openCard(s.near, true)}
         >
           <BookOpen />
-          <b>E</b> Buka materi
+          <b>E</b> {t("Buka materi")}
         </button>
       ) : s.guide ? (
         <button className="prompt" onClick={halt}>
-          Berhenti mengikuti
+          {t("Berhenti mengikuti")}
         </button>
       ) : (
         dest >= 0 && (
-          <div className="prompt tip">Ketuk penunjuk untuk mengikuti rute</div>
+          <div className="prompt tip">{t("Ketuk penunjuk untuk mengikuti rute")}</div>
         )
       )}
     </div>

@@ -30,6 +30,7 @@ import {
   stations,
   zones,
   cameraRange,
+  cameraView,
 } from "../src/game/physics";
 import {
   register,
@@ -103,6 +104,13 @@ test("Frame-rate independent movement, rising steps, gravity, landmark collision
   assert.equal(floor(9, 11), -1);
   assert(cameraRange({ ...spawn(), x: 0, z: -217, yaw: 0 }, 6) < 6);
 });
+test("Camera moves around nearby obstacles so the player stays in view", () => {
+  const pose = { ...spawn(), x: -30, z: 0, yaw: 0 };
+  assert(cameraRange(pose, 4) < 0.5);
+  const view = cameraView(pose, 4);
+  assert(view.distance >= 1.45);
+  assert.notEqual(view.yaw, pose.yaw);
+});
 test("Continuous travel through all six seams on the actual centreline", () => {
   const p = { ...spawn(), z: -216 },
     v = { x: 0, z: 0, y: 0 };
@@ -162,16 +170,16 @@ test("Isian units, separators and malformed answers", () => {
       ["4:10", "14:35", "5 : 2", "2/5"],
     ],
     [
-      ["1.050 g", "1050", "1050 gram"],
-      ["1050kg", "1,050 g", "1.05 g", "1.050.0 g"],
+      ["1.050 g", "1,050 g", "1050", "1050 gram"],
+      ["1050kg", "1.05 g", "1.050.0 g"],
     ],
     [
       ["15", "15 CM"],
       ["150mm", "15 m", "1 5 cm"],
     ],
     [
-      ["20000", "1 : 20.000", "20.000"],
-      ["2:40000", "20,000", "20.00", "0.2"],
+      ["20000", "1 : 20.000", "20.000", "20,000"],
+      ["2:40000", "20.00", "0.2"],
     ],
     [
       ["7,5 cm", "7.5", "7.50cm"],

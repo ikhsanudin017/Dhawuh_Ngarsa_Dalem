@@ -1,6 +1,7 @@
 import { fresh, restore, saveKey, type Avatar, type Save } from "./save";
 import { spawn, zone } from "../game/physics";
 import { bank, report } from "../game/lesson";
+import type { Language } from "./locale";
 
 export const prefix = "dhawuh.students.v2.";
 export const activeKey = "dhawuh.active.v2";
@@ -20,7 +21,7 @@ export type Student = {
   id: string;
   name: string;
   classroom: string;
-  language: "id";
+  language: Language;
   status: "active";
   progressRef: string;
   source?: string;
@@ -99,8 +100,8 @@ export function loadStudents(storage?: Storage) {
           typeof who.name !== "string" ||
           !nameOK(normalize(who.name)) ||
           typeof who.classroom !== "string" ||
-          !classOK(normalize(who.classroom)) ||
-          who.language !== "id" ||
+          (who.classroom !== "" && !classOK(normalize(who.classroom))) ||
+          !["id", "jv", "en"].includes(who.language) ||
           !avatarOK(saved.progress?.avatar)
         )
           throw Error();

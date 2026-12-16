@@ -105,6 +105,18 @@ export function cameraRange(p: Pose, length: number) {
   }
   return length;
 }
+export function cameraView(p: Pose, length: number) {
+  const straight = cameraRange(p, length);
+  if (straight >= 1.45) return { yaw: p.yaw, distance: straight };
+  let best = { yaw: p.yaw, distance: straight };
+  for (const angle of [0.45, -0.45, 0.9, -0.9, 1.35, -1.35, 1.8, -1.8, 2.35, -2.35, Math.PI]) {
+    const yaw = wrap(p.yaw + angle);
+    const distance = cameraRange({ ...p, yaw }, length);
+    if (distance >= 1.45) return { yaw, distance };
+    if (distance > best.distance) best = { yaw, distance };
+  }
+  return best;
+}
 export function nearby(x: number, z: number) {
   return stations.findIndex((s) => {
     const u = x - s.trigger[0],

@@ -4,9 +4,12 @@ import { lobby, resetQuiz, show, useGameStore } from "../../store/useGameStore";
 import { getPredicate } from "../../utils/scoring";
 import { report, bank } from "../../game/lesson";
 import { onboarding } from "../../store/locale";
+import { tr } from "../../i18n";
+import { localizedQuestion } from "../../data/translatedQuiz";
 
 export const ResultScreen: React.FC = () => {
-  const { student, data } = useGameStore();
+  const { student, data, language } = useGameStore();
+  const t = (text: string) => tr(text, language);
   const {
     totals,
     total: totalScore,
@@ -24,8 +27,8 @@ export const ResultScreen: React.FC = () => {
         <div className="space-y-1">
           <div className="text-xs font-bold uppercase tracking-widest text-marun">
             {next < 0
-              ? "Hasil Akhir Misi Juru Peta"
-              : "Hasil Sementara Misi Juru Peta"}
+              ? t("Hasil Akhir Misi Juru Peta")
+              : t("Hasil Sementara Misi Juru Peta")}
           </div>
           <h1 className="font-serif text-2xl sm:text-3xl font-bold text-keraton">
             {student?.name}
@@ -36,13 +39,11 @@ export const ResultScreen: React.FC = () => {
             alt=""
           />
           <p className="font-semibold">
-            Kelas {student?.classroom} · Karakter{" "}
-            {onboarding(student?.language)[data.avatar]}
+            {t("Karakter")}: {onboarding(language)[data.avatar]}
           </p>
           <p>
-            {next < 0 ? "Latihan selesai" : "Latihan belum selesai"} ·{" "}
-            {Object.keys(data.answers).length}/22 soal · {data.read.length}/7
-            materi dibaca · {data.visited.length}/7 titik dikunjungi
+            {next < 0 ? t("Latihan selesai") : t("Latihan belum selesai")} ·{" "}
+            {Object.keys(data.answers).length}/22 {t("soal")} · {data.read.length}/7 {t("materi dibaca")} · {data.visited.length}/7 {t("titik dikunjungi")}
           </p>
         </div>
 
@@ -52,7 +53,7 @@ export const ResultScreen: React.FC = () => {
             {totalScore}
           </span>
           <span className="text-xs font-semibold text-krem/80 mt-1">
-            dari 100
+            {t("dari")} 100
           </span>
         </div>
 
@@ -61,14 +62,14 @@ export const ResultScreen: React.FC = () => {
           <span
             className={`inline-block rounded-full px-5 py-1.5 text-sm font-bold shadow ${predicate.colorClass}`}
           >
-            Predikat {category}
+            {t("Predikat")} {t(category)}
           </span>
           <div className="flex items-center justify-center gap-2 font-serif text-lg font-bold text-sogan">
             <Award className="w-5 h-5 text-emas fill-emas" />
-            <span>Pangkat {rank}</span>
+            <span>{t("Pangkat")} {t(rank)}</span>
           </div>
           <p className="text-xs sm:text-sm text-sogan/80 max-w-md mx-auto">
-            {predicate.message}
+            {t(predicate.message)}
           </p>
         </div>
 
@@ -76,7 +77,7 @@ export const ResultScreen: React.FC = () => {
         <div className="quiz-score-breakdown grid grid-cols-3 gap-3 text-center">
           <div className="rounded-xl bg-white/85 border border-emas p-3">
             <div className="text-[11px] font-bold text-sogan/70">
-              Pilihan Ganda
+              {t("Pilihan Ganda")}
             </div>
             <div className="text-xl font-extrabold text-keraton mt-1">
               {mcqScore}
@@ -85,7 +86,7 @@ export const ResultScreen: React.FC = () => {
           </div>
           <div className="rounded-xl bg-white/85 border border-emas p-3">
             <div className="text-[11px] font-bold text-sogan/70">
-              Isian Singkat
+              {t("Isian Singkat")}
             </div>
             <div className="text-xl font-extrabold text-keraton mt-1">
               {shortScore}
@@ -94,7 +95,7 @@ export const ResultScreen: React.FC = () => {
           </div>
           <div className="rounded-xl bg-white/85 border border-emas p-3">
             <div className="text-[11px] font-bold text-sogan/70">
-              Soal Uraian
+              {t("Soal Uraian")}
             </div>
             <div className="text-xl font-extrabold text-keraton mt-1">
               {essayScore}
@@ -106,22 +107,21 @@ export const ResultScreen: React.FC = () => {
         {(data.answers[20] || data.answers[21]) && (
           <div className="quiz-result-explanations text-left text-xs text-sogan">
             <div className="font-bold text-marun uppercase">
-              Pembahasan soal uraian
+              {t("Pembahasan soal uraian")}
             </div>
             {[20, 21].map(
               (i) =>
                 data.answers[i] && (
                   <details key={i}>
                     <summary>
-                      {bank[i].id} · Skor {totals[i - 18]}/10
+                      {bank[i].id} · {t("Skor")} {totals[i - 18]}/10
                     </summary>
-                    <p>{bank[i].explain}</p>
+                    <p>{localizedQuestion(i, language).explain}</p>
                   </details>
                 ),
             )}
             <p>
-              {review ? "Ada langkah yang belum dikenali. " : ""}Mintalah guru
-              memeriksa kembali penilaian otomatis uraian.
+              {review ? t("Ada langkah yang belum dikenali.") + " " : ""}{t("Mintalah guru memeriksa kembali penilaian otomatis uraian.")}
             </p>
           </div>
         )}
@@ -132,7 +132,7 @@ export const ResultScreen: React.FC = () => {
             className="inline-flex items-center gap-2 rounded-full bg-sogan px-6 py-3 text-sm font-bold text-krem border-2 border-emas shadow hover:bg-keraton transition"
           >
             <Home className="w-4 h-4 text-emas" />
-            <span>Kembali ke Menu Utama</span>
+            <span>{t("Kembali ke Menu Utama")}</span>
           </button>
 
           <button
@@ -140,7 +140,7 @@ export const ResultScreen: React.FC = () => {
             className="inline-flex items-center gap-2 rounded-full bg-marun px-6 py-3 text-sm font-bold text-krem border-2 border-emas shadow hover:bg-sogan transition"
           >
             <ClipboardList className="w-4 h-4 text-emas" />
-            <span>Kembali ke Menu Soal</span>
+            <span>{t("Kembali ke Menu Soal")}</span>
           </button>
 
           <button
@@ -148,7 +148,7 @@ export const ResultScreen: React.FC = () => {
             className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-3 text-xs font-bold text-sogan border-2 border-sogan/30 hover:bg-emas/20 transition"
           >
             <RotateCcw className="w-4 h-4" />
-            <span>Ulangi</span>
+            <span>{t("Ulangi")}</span>
           </button>
         </div>
       </div>

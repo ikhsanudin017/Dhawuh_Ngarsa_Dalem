@@ -19,7 +19,7 @@ import {
   stations,
   bearing,
   nearby,
-  cameraRange,
+  cameraView,
   move,
   route,
   clamp,
@@ -34,14 +34,15 @@ import {
   destination,
   persist,
 } from "../store/useGameStore";
+import { tr } from "../i18n";
 
 const sample = new Vector3();
-function cameraAt(distance: number) {
+function cameraAt(distance: number, yaw: number) {
   const p = body;
   return sample.set(
-    p.x - Math.sin(p.yaw) * distance,
+    p.x - Math.sin(yaw) * distance,
     p.y + 1.06 + Math.tan(p.pitch) * distance,
-    p.z - Math.cos(p.yaw) * distance,
+    p.z - Math.cos(yaw) * distance,
   );
 }
 function Runtime() {
@@ -214,7 +215,7 @@ function Runtime() {
           if (r.blocked > 1.3)
             set({
               notice:
-                "Jalur terhalang. Coba bergeser lalu ketuk penunjuk lagi.",
+                tr("Jalur terhalang. Coba bergeser lalu ketuk penunjuk lagi.", get().language),
             });
           route.length = 0;
           set({ guide: false });
@@ -261,16 +262,17 @@ function Runtime() {
     player.current.position.set(p.x, p.y, p.z);
     player.current.rotation.y = p.rotation;
     const cam = state.camera;
-    const distance = cameraRange(
+    const view = cameraView(
       p,
       (p.zoom + (state.size.width < state.size.height ? 0.65 : 0)) *
         Math.cos(p.pitch),
     );
     r.range =
-      distance < r.range
-        ? distance
-        : r.range + (distance - r.range) * (1 - Math.exp(-7 * dt));
-    camera.position.copy(cameraAt(r.range));
+      view.distance < r.range
+        ? view.distance
+        : r.range + (view.distance - r.range) * (1 - Math.exp(-7 * dt));
+    if (view.distance >= 1.45) r.range = Math.max(1.45, r.range);
+    camera.position.copy(cameraAt(r.range, view.yaw));
     camera.lookAt(p.x, p.y + 1.06, p.z);
     if (
       "fov" in cam &&
@@ -279,7 +281,6 @@ function Runtime() {
       cam.fov = state.size.width < state.size.height ? 63 : 51;
       cam.updateProjectionMatrix();
     }
-    player.current.visible = r.range > 0.5;
     sun.current.position.set(p.x - 9, 16, p.z - 6);
     sun.current.target.position.copy(player.current.position);
     const target = destination(get());
@@ -330,10 +331,10 @@ function Runtime() {
       if (arrow) arrow.style.transform = "rotate(" + nav.angle + "rad)";
       if (remaining)
         remaining.textContent =
-          nav.distance.toFixed(1).replace(".", ",") + " m virtual";
+          nav.distance.toFixed(1).replace(".", get().language === "en" ? "." : ",") + " m " + (get().language === "en" ? "in game" : get().language === "jv" ? "virtual" : "virtual");
       if (location)
         location.textContent =
-          z === 3 && p.z < -33 ? "Bangsal Pagelaran" : titles[z];
+          tr(z === 3 && p.z < -33 ? "Bangsal Pagelaran" : titles[z], get().language);
       gl.domElement.dataset.metrics = JSON.stringify({
         ...p,
         zone: z,
@@ -412,6 +413,7 @@ function Contact() {
 }
 export default function Game() {
   const paused = useGame((s) => s.page !== "play" || !!s.error);
+  const language = useGame((s) => s.language);
   return (
     <Canvas
       frameloop={paused ? "demand" : "always"}
@@ -425,7 +427,7 @@ export default function Game() {
         gl.outputColorSpace = SRGBColorSpace;
         gl.toneMapping = NoToneMapping;
       }}
-      fallback={<div>WebGL 2 tidak tersedia.</div>}
+      fallback={<div>{tr("WebGL 2 tidak tersedia.", language)}</div>}
     >
       <Runtime />
     </Canvas>

@@ -47,9 +47,9 @@ const format = (v: string) => v.trim().toLowerCase().replace(/\s+/g, " ");
 export function short(i: number, v: string) {
   const tests = [
     /^2\s*:\s*5$/,
-    /^(?:1050|1[. ]050)(?: ?(?:g|gram))?$/,
+    /^(?:1050|1[., ]050)(?: ?(?:g|gram|grams))?$/,
     /^15(?: ?cm)?$/,
-    /^(?:1\s*:\s*)?(?:20000|20[. ]000)$/,
+    /^(?:1\s*:\s*)?(?:20000|20[., ]000)$/,
     /^7[.,]50*(?: ?cm)?$/,
   ];
   return tests[i - 15]?.test(format(v)) ?? false;
@@ -69,20 +69,20 @@ const results = [
   /^4[.,]50* ?(km)?$/,
   /^4[.,]50* ?(cm)?$/,
   /^48 ?(rengginang)?$/,
-  /^32 ?(ikat(?: kacang panjang)?)?$/,
+  /^32 ?(ikat(?: kacang panjang)?|iket(?: kacang dawa)?|bundles?(?: of long beans)?)?$/,
 ];
 export function essay(part: number, steps = "", final = "") {
   const result = results[part].exec(format(final));
   const lines = steps
     .toLowerCase()
-    .replace(/(\d)\.(?=\d{3}\b)/g, "$1")
+    .replace(/(\d)[.,](?=\d{3}\b)/g, "$1")
     .replace(/(\d),(\d)/g, "$1.$2")
     .replace(/[×x]/g, "*")
     .replace(/[:÷]/g, "/")
     .split(/[\n;,→]+/)
     .map((l) =>
       l
-        .replace(/(?:km|cm|m|rengginang|ikat(?: kacang panjang)?)\b/g, "")
+        .replace(/(?:km|cm|m|rengginang|ikat(?: kacang panjang)?|iket(?: kacang dawa)?|bundles?(?: of long beans)?)\b/g, "")
         .replace(/\s/g, ""),
     )
     .filter(Boolean);

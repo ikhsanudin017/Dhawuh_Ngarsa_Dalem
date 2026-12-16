@@ -10,10 +10,14 @@ import {
   useGameStore,
 } from "../../store/useGameStore";
 import { bank, grade, prompts, essay, report, levels } from "../../game/lesson";
+import { localizedQuestion, localizedOption } from "../../data/translatedQuiz";
+import { tr } from "../../i18n";
 
 export function QuizPlay() {
-  const { i, data, student } = useGameStore();
+  const { i, data, student, language } = useGameStore();
+  const t = (text: string) => tr(text, language);
   const q = bank[i],
+    translated = localizedQuestion(i, language),
     submitted = data.answers[i],
     values = submitted ?? data.drafts[i] ?? blank(i);
   const [error, setError] = useState(false);
@@ -36,24 +40,24 @@ export function QuizPlay() {
       <div className="quiz-shell quiz-shell-narrow">
         <header className="quiz-topbar">
           <button onClick={() => show("menu")}>
-            <ArrowLeft size={17} /> Menu soal
+            <ArrowLeft size={17} /> {t("Menu soal")}
           </button>
           <span>
-            {rank} · {total}/100
+            {t(rank)} · {total}/100
           </span>
         </header>
         <div className="quiz-kicker">
-          {student?.name} · {student?.classroom} · {levels[Math.floor(i / 5)]}
+          {student?.name} · {t(levels[Math.floor(i / 5)])}
         </div>
         <progress
-          aria-label="Jumlah soal dijawab"
+          aria-label={t("Jumlah soal dijawab")}
           className="w-full my-4 accent-marun"
           max={22}
           value={Object.keys(data.answers).length}
         />
         <section className="quiz-paper">
           <h1 className="quiz-prompt">
-            {q.id}. {q.q}
+            {q.id}. {translated.q}
           </h1>
           {i < 15 ? (
             <div className="quiz-options">
@@ -79,14 +83,14 @@ export function QuizPlay() {
                     }}
                   >
                     <span className="rounded-full px-3 py-1">{"ABCD"[j]}</span>
-                    <span>{text}</span>
+                    <span>{localizedOption(text, language)}</span>
                   </button>
                 );
               })}
             </div>
           ) : i < 20 ? (
             <label>
-              Jawabanmu
+              {t("Jawabanmu")}
               <input
                 className="quiz-input"
                 maxLength={650}
@@ -102,17 +106,15 @@ export function QuizPlay() {
           ) : (
             <>
               <p className="text-sm">
-                Tulis satu hitungan per baris dan sertakan satuan di hasil
-                akhir. Bagian yang dikosongkan bernilai 0. Guru dapat meninjau
-                langkah yang belum dikenali.
+                {t("Tulis satu hitungan per baris dan sertakan satuan di hasil akhir. Bagian yang dikosongkan bernilai 0. Guru dapat meninjau langkah yang belum dikenali.")}
               </p>
               {prompts[i - 20].map((label, p) => (
                 <fieldset className="my-4 min-w-0" key={label}>
                   <legend className="font-bold text-keraton">
-                    {p ? "b" : "a"}. {label}
+                    {p ? "b" : "a"}. {t(label)}
                   </legend>
                   <label>
-                    Langkah pengerjaan
+                    {t("Langkah pengerjaan")}
                     <textarea
                       maxLength={650}
                       className="quiz-input"
@@ -123,7 +125,7 @@ export function QuizPlay() {
                     />
                   </label>
                   <label>
-                    Hasil akhir
+                    {t("Hasil akhir")}
                     <input
                       className="quiz-input"
                       maxLength={650}
@@ -142,7 +144,7 @@ export function QuizPlay() {
                           values[p * 2 + 1],
                         ).points
                       }
-                      /5 poin
+                      /5 {t("poin")}
                     </strong>
                   )}
                 </fieldset>
@@ -151,7 +153,7 @@ export function QuizPlay() {
           )}
           {error && (
             <p role="alert" className="text-marun mt-3">
-              {i < 15 ? "Pilih satu jawaban." : "Isi jawaban terlebih dahulu."}
+              {i < 15 ? t("Pilih satu jawaban.") : t("Isi jawaban terlebih dahulu.")}
             </p>
           )}
           {submitted && (
@@ -160,14 +162,14 @@ export function QuizPlay() {
               className="quiz-feedback p-4 rounded-lg border-emas bg-krem"
             >
               <strong>
-                {grade(i, values)}/{i < 20 ? 4 : 10} poin · Jawaban benar{" "}
-                {q.correct}
+                {grade(i, values)}/{i < 20 ? 4 : 10} {t("poin")} · {t("Jawaban benar")}{" "}
+                {localizedOption(q.correct, language)}
               </strong>
-              <p>{q.explain}</p>
+              <p>{translated.explain}</p>
             </div>
           )}
           <button className="quiz-main-cta" onClick={send}>
-            {i >= 20 ? "Next" : submitted ? "Lanjutkan" : "Periksa jawaban"}
+            {i >= 20 ? t("Lanjutkan") : submitted ? t("Lanjutkan") : t("Periksa jawaban")}
             <ArrowRight size={16} />
           </button>
         </section>

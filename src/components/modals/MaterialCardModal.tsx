@@ -1,7 +1,10 @@
 import React from 'react';
 import { ChevronRight, X, CheckCircle2 } from 'lucide-react';
-import { DISCLAIMER_NOTE, MaterialCard } from '../../data/materials';
+import { MaterialCard } from '../../data/materials';
 import { MaterialIllustration } from '../svg/MaterialIllustration';
+import { useGameStore } from '../../store/useGameStore';
+import { tr } from '../../i18n';
+import { localizedDisclaimer } from '../../data/translatedMaterials';
 
 interface MaterialCardModalProps {
   card: MaterialCard;
@@ -18,6 +21,8 @@ export const MaterialCardModal: React.FC<MaterialCardModalProps> = ({
   onNextCard,
   onRead,
 }) => {
+  const language = useGameStore((s) => s.language);
+  const t = (text: string) => tr(text, language);
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/60 p-3 sm:p-6 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={card.title}>
       <div className="keraton-card relative w-full max-w-4xl max-h-[91dvh] rounded-2xl flex flex-col overflow-hidden">
@@ -25,7 +30,7 @@ export const MaterialCardModal: React.FC<MaterialCardModalProps> = ({
         <div className="flex items-center justify-between px-6 pt-5 pb-2 border-b border-emas/40">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-marun">
-              TITIK {card.pointNumber} DARI 7
+              {t('Titik')} {card.pointNumber} {t('dari')} 7
             </span>
             {card.levelLabel && (
               <span className="ml-2 inline-block rounded-full bg-emas/25 px-2.5 py-0.5 text-[11px] font-semibold text-sogan">
@@ -36,7 +41,7 @@ export const MaterialCardModal: React.FC<MaterialCardModalProps> = ({
           <button
             onClick={onClose}
             className="rounded-full p-1.5 text-sogan/70 hover:bg-sogan/10 hover:text-sogan transition"
-            autoFocus aria-label="Tutup"
+            autoFocus aria-label={t('Tutup')}
           >
             <X className="w-5 h-5" />
           </button>
@@ -51,11 +56,11 @@ export const MaterialCardModal: React.FC<MaterialCardModalProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
             {/* Left Column: Inline SVG Illustration */}
             <div className="md:col-span-5">
-              <MaterialIllustration type={card.svgType} />
+              <MaterialIllustration type={card.svgType} language={language} />
               {card.formulaBox && (
                 <div className="mt-3 rounded-xl bg-keraton/10 border border-keraton/30 p-3 space-y-1.5">
                   <div className="text-xs font-bold uppercase tracking-wider text-keraton">
-                    Rumus &amp; Contoh Cepat
+                    {t('Rumus & Contoh Cepat')}
                   </div>
                   {card.formulaBox.map((line, idx) => (
                     <div key={idx} className="text-xs sm:text-sm font-semibold text-sogan">
@@ -120,7 +125,7 @@ export const MaterialCardModal: React.FC<MaterialCardModalProps> = ({
           </div>
 
           <p className="text-[11px] italic text-sogan/70 border-t border-emas/30 pt-2">
-            {DISCLAIMER_NOTE}
+            {localizedDisclaimer(language)}
           </p>
         </div>
 
@@ -132,7 +137,7 @@ export const MaterialCardModal: React.FC<MaterialCardModalProps> = ({
                 onClick={onRead ?? onClose}
                 className="rounded-full border-2 border-sogan/40 px-3 py-2 text-sm font-semibold text-sogan hover:bg-sogan/10 transition"
               >
-                {onRead ? "Selesai baca" : "Tutup"}
+                {onRead ? t('Selesai baca') : t('Tutup')}
               </button>
               <button
                 onClick={onNextCard}

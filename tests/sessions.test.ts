@@ -21,6 +21,8 @@ import {
   register,
   switchAvatar,
   switchStudent,
+  deleteStudent,
+  set,
   edit,
   submit,
   update,
@@ -150,6 +152,42 @@ test("Ganti siswa, ganti avatar dan pemulihan draf terpisah", () => {
     Reflect.deleteProperty(globalThis, "window");
   }
 });
+test("Nama saja cukup untuk membuat dan memulihkan sesi", () => {
+  const db = storage();
+  Object.defineProperty(globalThis, "window", { value: { localStorage: db }, configurable: true });
+  try {
+    assert(register("Ayu", "", "female"));
+    assert.equal(get().student?.classroom, "");
+    assert.equal(get().student?.name, "Ayu");
+    assert.equal(loadStudents(db).student?.name, "Ayu");
+  } finally {
+    Reflect.deleteProperty(globalThis, "window");
+  }
+});
+test("Hapus sesi hanya menghapus pemain yang dipilih dan mereset sesi aktif", () => {
+  const db = storage();
+  Object.defineProperty(globalThis, "window", { value: { localStorage: db }, configurable: true });
+  try {
+    set({ student: null, profiles: {}, data: fresh(), active: false, page: "lobby" });
+    assert(register("Satu", "", "male"));
+    const first = get().student!.id;
+    assert(register("Dua", "", "female"));
+    const second = get().student!.id;
+    assert(deleteStudent(first));
+    assert.equal(db.getItem(prefix + first), null);
+    assert.equal(get().student?.id, second);
+    assert.equal(db.getItem(activeKey), second);
+    assert(!deleteStudent(first));
+    assert(deleteStudent(second));
+    assert.equal(get().student, null);
+    assert.equal(db.getItem(prefix + second), null);
+    assert.equal(db.getItem(activeKey), null);
+    assert.deepEqual(loadStudents(db).profiles, {});
+  } finally {
+    Reflect.deleteProperty(globalThis, "window");
+  }
+});
+
 test("Tujuh berkas lingkungan dan 33 tekstur lokal tersedia", () => {
   const paths = new Set();
   for (const zone of zones) {

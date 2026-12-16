@@ -9,6 +9,7 @@ import {
   useGameStore,
 } from "../../store/useGameStore";
 import { bank, report } from "../../game/lesson";
+import { tr } from "../../i18n";
 const groups = {
   level1: [0, 5],
   level2: [5, 10],
@@ -18,7 +19,8 @@ const groups = {
 };
 type QuizSection = keyof typeof groups;
 export const QuizMenu: React.FC = () => {
-  const { data, student, active } = useGameStore();
+  const { data, student, active, language } = useGameStore();
+  const t = (text: string) => tr(text, language);
   const { total: totalScore, next, rank } = report(data.answers);
   function startQuiz(section: QuizSection | "all") {
     set({ mode: section === "all" ? "all" : "section" });
@@ -78,41 +80,40 @@ export const QuizMenu: React.FC = () => {
       <div className="quiz-shell">
         <header className="quiz-topbar">
           <button onClick={close}>
-            <ArrowLeft size={17} /> {active ? "Ke perjalanan" : "Ke lobi"}
+            <ArrowLeft size={17} /> {active ? t("Ke perjalanan") : t("Ke lobi")}
           </button>
           <div>
             <button onClick={() => show("results")}>
-              <Trophy size={16} /> Skor {totalScore}/100
+              <Trophy size={16} /> {t("Skor")} {totalScore}/100
             </button>
             <button onClick={resetQuiz}>
-              <RotateCcw size={16} /> Ulangi
+              <RotateCcw size={16} /> {t("Ulangi")}
             </button>
           </div>
         </header>
         <section className="quiz-menu-hero">
-          <span className="quiz-kicker">MISI BERHITUNG KERATON YOGYAKARTA</span>
+          <span className="quiz-kicker">{t("MISI BERHITUNG KERATON YOGYAKARTA")}</span>
           <p>
-            {student?.name} · {student?.classroom} · {rank}
+            {student?.name} · {t(rank)}
           </p>
-          <h1>Latihan & tantangan</h1>
+          <h1>{t("Latihan & tantangan")}</h1>
           <p>
-            Kerjakan 22 soal untuk menuntaskan misi, atau pilih satu bagian
-            untuk berlatih.
+            {t("Kerjakan 22 soal untuk menuntaskan misi, atau pilih satu bagian untuk berlatih.")}
           </p>
           <button className="quiz-main-cta" onClick={() => startQuiz("all")}>
             <Play size={17} fill="currentColor" />{" "}
             {next === -1
-              ? "Lihat hasil"
+              ? t("Lihat hasil")
               : next > 0
-                ? "Lanjutkan misi"
-                : "Mulai misi lengkap"}{" "}
+                ? t("Lanjutkan misi")
+                : t("Mulai misi lengkap")}{" "}
             <ArrowRight size={17} />
           </button>
         </section>
-        <section className="quiz-menu-sections" aria-label="Pilih bagian soal">
+        <section className="quiz-menu-sections" aria-label={t("Pilih bagian")}>
           <div className="quiz-section-title">
-            <h2>Pilih bagian</h2>
-            <span>5 bagian · 100 poin</span>
+            <h2>{t("Pilih bagian")}</h2>
+            <span>{t("5 bagian")} · 100 {t("poin")}</span>
           </div>
           <div className="quiz-section-list">
             {sections.map((sec, index) => (
@@ -121,12 +122,12 @@ export const QuizMenu: React.FC = () => {
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="quiz-section-copy">
-                  <small>{sec.badge}</small>
-                  <strong>{sec.title}</strong>
-                  <span>{sec.desc}</span>
+                  <small>{sec.badge.replace("Ronde Isian", t("Ronde Isian")).replace("Tantangan Akhir", t("Tantangan Akhir"))}</small>
+                  <strong>{t(sec.title)}</strong>
+                  <span>{t(sec.desc)}</span>
                 </span>
                 <span className="quiz-section-points">
-                  {sec.maxPoints} poin
+                  {sec.maxPoints} {t("poin")}
                 </span>
                 <ArrowRight size={20} />
               </button>
@@ -135,7 +136,7 @@ export const QuizMenu: React.FC = () => {
         </section>
         <section className="mt-6">
           <h2 className="font-serif text-xl">
-            Pilih nomor untuk mengerjakan atau meninjau
+            {t("Pilih nomor untuk mengerjakan atau meninjau")}
           </h2>
           <div className="question-index">
             {bank.map((q, i) => (
@@ -147,7 +148,7 @@ export const QuizMenu: React.FC = () => {
                   question(i);
                 }}
                 aria-label={
-                  "Soal " + q.id + (data.answers[i] ? ", sudah dijawab" : "")
+                  t("soal") + " " + q.id + (data.answers[i] ? ", ✓" : "")
                 }
               >
                 {q.id}

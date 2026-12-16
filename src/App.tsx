@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { MATERIAL_CARDS } from "./data/materials";
+import { localizedMaterial } from "./data/translatedMaterials";
 import {
   useGameStore,
   show,
@@ -17,7 +17,10 @@ import {
   modes,
   switchAvatar,
   update,
+  setLanguage,
 } from "./store/useGameStore";
+import { languages } from "./store/locale";
+import { tr } from "./i18n";
 import { AvatarChoices, LobbyMenu } from "./components/menus/LobbyMenu";
 import { JourneyTransition } from "./components/menus/JourneyTransition";
 import {
@@ -34,7 +37,7 @@ import { MaterialCardModal } from "./components/modals/MaterialCardModal";
 import { LoaderCircle, X, Volume2, VolumeX } from "lucide-react";
 import { HUD } from "./game/HUD";
 import { useControls } from "./game/input";
-import { cards, lessons, mapped } from "./game/lesson";
+import { lessons, mapped } from "./game/lesson";
 import { stations } from "./game/physics";
 import "./game/hud.css";
 const Game = React.lazy(() => import("./game/Game"));
@@ -66,25 +69,26 @@ function begin() {
   start();
 }
 function Panel({ music, toggle }: { music: boolean; toggle: () => void }) {
-  const { page, data, student, effective } = useGameStore();
+  const { page, data, student, effective, language } = useGameStore();
+  const t = (s: string) => tr(s, language);
   const avatar = page === "avatar";
   return (
     <div className="lobby-overlay" onClick={close}>
       <section
         role="dialog"
         aria-modal="true"
-        aria-label={avatar ? "Ganti tokoh" : "Jeda"}
+        aria-label={avatar ? t("Ganti tokoh") : t("Jeda")}
         className="lobby-settings custom-scroll"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="lobby-settings-head">
           <div>
             <small>
-              {student?.name} · {student?.classroom}
+              {student?.name}
             </small>
-            <h2>{avatar ? "Ganti tokoh" : "Jeda perjalanan"}</h2>
+            <h2>{avatar ? t("Ganti tokoh") : t("Jeda perjalanan")}</h2>
           </div>
-          <button autoFocus aria-label="Tutup" onClick={close}>
+          <button autoFocus aria-label={t("Tutup")} onClick={close}>
             <X />
           </button>
         </div>
@@ -92,7 +96,7 @@ function Panel({ music, toggle }: { music: boolean; toggle: () => void }) {
           <AvatarChoices value={data.avatar} choose={switchAvatar} />
         ) : (
           <>
-            <h3>Kualitas grafis · {modes[effective + 1]}</h3>
+            <h3>{t("Kualitas grafis")} · {t(modes[effective + 1])}</h3>
             <div className="lobby-vehicle-list graphics-modes">
               {modes.map((m) => (
                 <button
@@ -101,34 +105,35 @@ function Panel({ music, toggle }: { music: boolean; toggle: () => void }) {
                   aria-pressed={m === data.quality}
                   onClick={() => update({ quality: m })}
                 >
-                  {m}
+                  {t(m)}
                 </button>
               ))}
             </div>
             <button className="student-row" onClick={toggle}>
               {music ? <Volume2 /> : <VolumeX />}
-              {music ? "Matikan gamelan" : "Nyalakan gamelan"}
+              {music ? t("Matikan gamelan") : t("Nyalakan gamelan")}
             </button>
             <button className="student-row" onClick={() => show("menu")}>
-              Menu soal
+              {t("Menu soal")}
             </button>
             <button className="student-row" onClick={rescue}>
-              Kembali ke titik awal
+              {t("Kembali ke titik awal")}
             </button>
             <button className="student-row" onClick={lobby}>
-              Kembali ke lobi
+              {t("Kembali ke lobi")}
             </button>
           </>
         )}
         <button className="lobby-primary mt-6" onClick={close}>
-          Lanjutkan perjalanan
+          {t("Lanjutkan perjalanan")}
         </button>
       </section>
     </div>
   );
 }
 function Pages({ music, toggle }: { music: boolean; toggle: () => void }) {
-  const { page, data, i, returnTo, active } = useGameStore();
+  const { page, data, i, returnTo, active, language } = useGameStore();
+  const t = (s: string) => tr(s, language);
   switch (page) {
     case "how-to-play":
       return (
@@ -171,11 +176,7 @@ function Pages({ music, toggle }: { music: boolean; toggle: () => void }) {
         />
       );
     case "card": {
-      const card = {
-        ...MATERIAL_CARDS[i],
-        title: cards[i].title,
-        paragraphs: cards[i].text,
-      };
+      const card = localizedMaterial(i, language);
       const quiz = returnTo >= 0 || lessons[i].length > 0;
       return (
         <div className={active ? "" : "batik-bg h-full w-full"}>
@@ -187,9 +188,9 @@ function Pages({ music, toggle }: { music: boolean; toggle: () => void }) {
             actionLabel={
               quiz
                 ? returnTo < 0 && lessons[i].every((j) => data.answers[j])
-                  ? "Tinjau soal"
-                  : "Lanjut ke soal"
-                : "Selesai baca"
+                  ? t("Tinjau soal")
+                  : t("Lanjut ke soal")
+                : t("Selesai baca")
             }
             onNextCard={quiz ? () => read(true) : undefined}
           />
@@ -204,13 +205,18 @@ function Pages({ music, toggle }: { music: boolean; toggle: () => void }) {
   }
 }
 export default function App() {
-  const { page, active, ready, notice, error, loading, student } =
+  const { page, active, ready, notice, error, loading, student, language } =
     useGameStore();
+  const t = (s: string) => tr(s, language);
   const [transitioning, setTransitioning] = useState(false);
   const [musicEnabled, setMusicEnabled] = useState(true);
   const musicRef = useRef<HTMLAudioElement | null>(null);
   const journeyTimersRef = useRef<number[]>([]);
 
+  useEffect(() => {
+    document.documentElement.lang = language === "jv" ? "jv" : language;
+    document.title = "Dhawuh Ngarsa Dalem: " + (language === "en" ? "A Scale Adventure at Yogyakarta Palace" : language === "jv" ? "Lelampahan Skala ing Kraton Yogyakarta" : "Petualangan Skala di Keraton Yogyakarta");
+  }, [language]);
   useEffect(() => {
     if ((!active && !transitioning) || error) musicRef.current?.pause();
   }, [active, transitioning, error]);
@@ -288,6 +294,14 @@ export default function App() {
   }, [musicEnabled]);
   return (
     <>
+      {!transitioning && (!active || ready || error) && (
+        <label className={`language-switcher ${page === "lobby" ? "on-lobby" : page === "play" ? "in-game" : ""}`}>
+          <span>{language === "en" ? "Language" : language === "jv" ? "Basa" : "Bahasa"}</span>
+          <select aria-label="Language / Bahasa" value={language} onChange={(e) => setLanguage(e.target.value as typeof language)}>
+            {languages.map((option) => <option value={option.code} key={option.code}>{option.label}</option>)}
+          </select>
+        </label>
+      )}
       {!active && (
         <div
           hidden={page !== "lobby" || !!error}
@@ -316,17 +330,17 @@ export default function App() {
               {!ready && (
                 <div className="loading" role="status">
                   <LoaderCircle />
-                  {loading}
+                  {t(loading)}
                 </div>
               )}
             </main>
           )}
           {error && (
             <div className="loading" role="alert">
-              <strong>Permainan belum bisa dimuat</strong>
-              {error}
-              <button onClick={() => location.reload()}>Muat ulang</button>
-              <button onClick={lobby}>Menu Utama</button>
+              <strong>{t("Permainan belum bisa dimuat")}</strong>
+              {t(error)}
+              <button onClick={() => location.reload()}>{t("Muat ulang")}</button>
+              <button onClick={lobby}>{t("Menu Utama")}</button>
             </div>
           )}
         </div>
@@ -340,7 +354,7 @@ export default function App() {
       {notice && (
         <div className="adventure">
           <div role="status" className="toast">
-            {notice}
+            {t(notice)}
           </div>
         </div>
       )}

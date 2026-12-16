@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { initialLanguage, languageKey, onboarding, type Language } from "./locale";
 import { bank, lessons, report } from "../game/lesson";
 import { body, spawn, zone, stop, route, stations } from "../game/physics";
 import {
@@ -25,6 +26,7 @@ export { modes, type Mode, type Avatar } from "./save";
 const initial = loadStudents();
 Object.assign(body, initial.pose);
 type UI = {
+  language: Language;
   student: Student | null;
   profiles: Record<string, RecordV2>;
   imports: Legacy[];
@@ -44,6 +46,7 @@ type UI = {
   guide: boolean;
 };
 export const useGame = create<UI>(() => ({
+  language: initialLanguage(),
   student: initial.student,
   profiles: initial.profiles,
   imports: initial.imports,
@@ -65,6 +68,16 @@ export const useGame = create<UI>(() => ({
 export const set = useGame.setState,
   get = useGame.getState;
 export const useGameStore = useGame;
+export function setLanguage(language: Language) {
+  set({ language });
+  document.documentElement.lang = language === "jv" ? "jv" : language;
+  try { localStorage.setItem(languageKey, language); } catch { /* keep in memory */ }
+  const student = get().student;
+  if (student) {
+    set({ student: { ...student, language } });
+    persist();
+  }
+}
 let lastSave = "";
 export function persist() {
   const { student, data } = get();
@@ -131,6 +144,23 @@ export function switchStudent(id: string) {
   else if (selected)
     activate(selected.student, restore(JSON.stringify(selected.progress)));
 }
+export function deleteStudent(id: string) {
+  const selected = get().profiles[id];
+  if (!selected) return false;
+  const active = get().student?.id === id;
+  if (!active) persist();
+  try {
+    window.localStorage.removeItem(selected.student.progressRef);
+  } catch {
+    set({ notice: onboarding(get().language).removeFailed });
+    return false;
+  }
+  const profiles = { ...get().profiles };
+  delete profiles[id];
+  set({ profiles });
+  if (active) activate(null, restore(null));
+  return true;
+}
 export function register(
   rawName: string,
   rawClass: string,
@@ -139,9 +169,9 @@ export function register(
 ) {
   const name = normalize(rawName),
     classroom = normalize(rawClass);
-  if (!nameOK(name) || !classOK(classroom) || !avatarOK(avatar)) return false;
+  if (!nameOK(name) || (classroom && !classOK(classroom)) || !avatarOK(avatar)) return false;
   const { student, imports } = get();
-  if (student?.name === name && student.classroom === classroom) {
+  if (student?.name === name) {
     update({ avatar });
     return true;
   }
@@ -150,7 +180,7 @@ export function register(
   persist();
   const clean = legacy?.snapshot ?? restore(null);
   clean.data.avatar = avatar;
-  activate(newStudent(name, classroom, source || undefined), clean);
+  activate({ ...newStudent(name, classroom, source || undefined), language: get().language }, clean);
   if (source) set({ imports: imports.filter((l) => l.key !== source) });
   return true;
 }
@@ -164,9 +194,10 @@ export function switchAvatar(avatar: Avatar) {
   close();
 }
 export function resetQuiz() {
+  const language = get().language;
   if (
     !window.confirm(
-      "Ulangi latihan untuk siswa ini? Semua jawaban dan skor siswa ini akan dihapus. Materi dan posisi tetap tersimpan.",
+      language === "en" ? "Restart this player's practice? Answers and scores will be cleared; lessons and position will stay saved." : language === "jv" ? "Baleni gladhen iki? Kabeh wangsulan lan biji bakal dibusak. Materi lan posisi tetep kasimpen." : "Ulangi latihan untuk siswa ini? Semua jawaban dan skor siswa ini akan dihapus. Materi dan posisi tetap tersimpan.",
     )
   )
     return;
