@@ -41,3 +41,5 @@
 .language-switcher option{color:#3b2721;background:#fff4dc}
 .quiz-page .quiz-topbar{padding-right:180px}
 @media(max-width:650px){.language-switcher.on-lobby{top:23px;left:62px}.language-switcher span{display:none}.language-switcher select{max-width:105px;font-size:11px}}
+@media(max-width:760px){.language-switcher.in-game{top:calc(max(env(safe-area-inset-top), clamp(13px, 2.4vw, 35px)) + 54px);left:50%;right:auto;transform:translateX(-50%)}.language-switcher.in-game select{max-width:105px}}
+@media(max-width:350px){.language-switcher.in-game{top:calc(max(env(safe-area-inset-top), clamp(13px, 2.4vw, 35px)) + 105px)}}
