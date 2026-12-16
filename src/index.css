@@ -41,32 +41,8 @@ body,
 
 button { cursor: pointer; }
 .lobby-page { width: 100%; height: 100%; overflow-y: auto; background: #f3ead8; color: #3e2723; }
-.lobby-topline { max-width: 1360px; margin: auto; min-height: 57px; padding: 0 34px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #b69b70; font-size: 11px; letter-spacing: .15em; color: #68482d; }
-.lobby-topline span:first-child { font-family: Georgia, serif; font-weight: 800; letter-spacing: .19em; }
-.lobby-topline span:last-child { letter-spacing: .05em; }
-.lobby-hero { position: relative; isolation: isolate; max-width: 1360px; min-height: min(64vh, 670px); margin: auto; display: flex; align-items: center; overflow: hidden; }
-.lobby-hero-image { position: absolute; inset: 0; z-index: -2; background: url('/images/lobby-kraton.webp') center center / cover no-repeat; }
-.lobby-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(250,239,211,.42) 0%, rgba(250,239,211,.1) 43%, transparent 65%); }
-.lobby-hero-content { width: min(52%, 640px); padding: 62px clamp(28px, 5.5vw, 82px); }
-.lobby-eyebrow { display: inline-block; margin-bottom: 19px; color: #773b2b; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-.lobby-hero h1 { margin: 0; font: 700 clamp(48px, 5.3vw, 83px)/.98 Georgia, Cambria, serif; letter-spacing: -.055em; text-wrap: balance; }
-.lobby-hero h1 em { color: #83322b; font-weight: 500; }
-.lobby-hero p { max-width: 435px; margin: 27px 0 0; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.65; color: #5c4534; }
-.lobby-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; margin-top: 32px; }
 .lobby-primary { display: inline-flex; align-items: center; justify-content: center; gap: 12px; border: 1px solid #693028; border-radius: 3px; background: #7c2d27; color: #fff5e6; padding: 14px 20px; font-weight: 700; box-shadow: 0 7px 18px #60281e2b; transition: transform .2s, background .2s; }
 .lobby-primary:hover { background: #5e211c; transform: translateY(-2px); }
-.lobby-text-button { display: inline-flex; gap: 9px; align-items: center; padding: 8px 0; border-bottom: 1px solid #6e422b; color: #5c2d26; font-weight: 700; }
-.lobby-text-button:hover { color: #9f3b30; }
-.lobby-progress { display: flex; align-items: center; gap: 12px; margin-top: 32px; color: #674c38; font-size: 12px; font-weight: 600; }
-.lobby-progress-line { display: block; width: 108px; height: 3px; background: #aa9274; }
-.lobby-progress-line span { display: block; height: 100%; background: #8b261d; }
-.lobby-nav { max-width: 1360px; margin: auto; padding: 0 clamp(24px, 5vw, 80px); display: grid; grid-template-columns: repeat(3, 1fr); background: #3d2923; }
-.lobby-nav button { display: flex; align-items: center; gap: 13px; min-width: 0; min-height: 85px; padding: 12px 22px; border-right: 1px solid #725748; color: #f5ead7; text-align: left; font: 700 15px Georgia, serif; transition: background .2s; }
-.lobby-nav button:first-child { border-left: 1px solid #725748; }
-.lobby-nav button:hover { background: #57392f; }
-.lobby-nav button > span:nth-child(2) { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lobby-nav svg { flex: none; color: #d5af68; }
-.lobby-nav svg:last-child { transition: transform .2s; }
 .lobby-avatar-dot, .lobby-choice-color { display: inline-block; flex: none; width: 18px; height: 18px; border-radius: 50%; background: #d5af68; border: 2px solid #e6d1a7; }
 .lobby-lessons { max-width: 1160px; margin: 0 auto; padding: 40px 28px 65px; }
 .lobby-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; font: 700 28px Georgia, serif; }
@@ -98,20 +74,6 @@ button { cursor: pointer; }
 .lobby-vehicle-list button.active { background: #ead9b8; border-color: #9c603e; }
 .lobby-done { width: 100%; margin-top: 32px; }
 @media (max-width: 720px) {
-  .lobby-topline { min-height: 47px; padding: 0 19px; }
-  .lobby-topline span:last-child { display: none; }
-  .lobby-hero { min-height: 740px; align-items: flex-end; }
-  .lobby-hero-image { background-position: right top; background-size: auto 390px; background-color: #f6ead5; }
-  .lobby-hero::before { background: linear-gradient(0deg, #f6ead5 0%, #f6ead5 45%, #f6ead500 65%); }
-  .lobby-hero-content { width: 100%; padding: 0 24px 34px; }
-  .lobby-eyebrow { margin-bottom: 12px; font-size: 10px; }
-  .lobby-hero h1 { font-size: clamp(46px, 11vw, 66px); }
-  .lobby-hero p { margin-top: 14px; font-size: 14px; }
-  .lobby-actions { margin-top: 20px; gap: 12px; }
-  .lobby-progress { margin-top: 21px; }
-  .lobby-nav { display: block; padding: 0 20px; }
-  .lobby-nav button { width: 100%; min-height: 62px; border: 0; border-bottom: 1px solid #725748; padding: 8px 2px; }
-  .lobby-nav button:first-child { border-left: 0; }
   .lobby-lesson-list { display: block; }
   .lobby-lesson-list button:nth-last-child(2) { border-bottom: 0; }
   .lobby-section-heading { display: block; }
@@ -119,18 +81,8 @@ button { cursor: pointer; }
   .lobby-choice-list { grid-template-columns: 1fr; }
 }
 
-/* The lobby artwork fills the screen; its navigation sits with the introduction. */
+/* The learning catalog continues below the lobby. */
 .lobby-page { background: #3d2923; }
-.lobby-topline { position: absolute; inset: 0 0 auto; z-index: 3; max-width: none; border-color: #754e37a8; background: #f7e7c988; }
-.lobby-hero { max-width: none; min-height: 100vh; }
-.lobby-hero::before { background: linear-gradient(90deg, #f8e6c5bb 0%, #f8e6c576 29%, transparent 65%); }
-.lobby-hero-content { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; width: min(54%, 820px); min-height: 100vh; padding-top: 95px; padding-bottom: 45px; }
-.lobby-nav { display: flex; flex-wrap: wrap; gap: 5px 23px; width: 100%; max-width: 620px; margin: 25px 0 0; padding: 14px 0 0; border-top: 1px solid #805a3b70; background: transparent; }
-.lobby-nav button, .lobby-nav button:first-child { width: auto; min-width: 0; min-height: 32px; padding: 2px 0; border: 0; color: #4b2a22; font: 700 13px system-ui, sans-serif; }
-.lobby-nav button:hover { background: transparent; color: #9b3528; }
-.lobby-nav button > span:nth-child(2) { flex: 0 1 auto; }
-.lobby-nav svg { color: #8b3d2b; }
-.lobby-nav .lobby-avatar-dot { width: 14px; height: 14px; border-color: #a3653d; }
 .lobby-lessons { max-width: none; padding: 42px max(28px, calc((100vw - 1110px) / 2)) 65px; background: #3d2923; color: #f5ead7; }
 .lobby-section-heading small { color: #d6bfa0; }
 .lobby-lesson-list button { border-color: #765848; }
@@ -138,13 +90,6 @@ button { cursor: pointer; }
 .lobby-lesson-list button:hover { color: #e3b06c; }
 .lobby-lesson-number, .lobby-lesson-list svg, .lobby-more-links { color: #dfb978; }
 @media (max-width: 720px) {
-  .lobby-topline { background: #f6e6c5ae; }
-  .lobby-hero { min-height: 100vh; display: block; }
-  .lobby-hero-image { background-size: auto 390px; background-position: right top; }
-  .lobby-hero::before { background: linear-gradient(0deg, #f6ead5 0%, #f6ead5 45%, #f6ead500 67%); }
-  .lobby-hero-content { width: 100%; min-height: 100vh; padding: 390px 24px 46px; }
-  .lobby-nav { gap: 6px 18px; margin-top: 20px; padding-top: 12px; }
-  .lobby-nav button, .lobby-nav button:first-child { width: auto; min-height: 28px; padding: 3px 0; border: 0; font-size: 12px; }
   .lobby-lessons { padding: 34px 24px 50px; }
   .lobby-lesson-list button:nth-last-child(2) { border-bottom: 0; }
 }

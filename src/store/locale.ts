@@ -1,13 +1,12 @@
 const id = {
   welcome: "Sugeng Rawuh!",
-  description: "Silakan pilih karakter dan masukkan namamu.",
+  description: "Pilih tokohmu, lalu isi nama dan kelas.",
   personalizedGreeting: "Halo, {studentName}! Siap memulai petualangan?",
   nameLabel: "Nama lengkap",
   namePlaceholder: "Masukkan nama lengkap",
   classLabel: "Kelas",
   classPlaceholder: "Contoh: 6A",
   startAdventure: "Mulai Perjalanan",
-  resume: "Lanjutkan Perjalanan",
   help: "Cara bermain",
   male: "Laki-laki",
   female: "Perempuan",
@@ -35,10 +34,9 @@ const id = {
   exam: "Latihan soal",
   points: "dari 7 titik dijelajahi",
   menu: "Menu utama",
-  subject: "Matematika Kelas VI · Etnomatematika Yogyakarta",
   subtitle: "Petualangan skala ing Kraton Yogyakarta",
-  preview:
-    "Sepasang tokoh Jawa mengenakan beskap dan kebaya di pendopo Kraton Yogyakarta",
+  malePreview: "Abdi Dalem dengan beskap, jarik dan blangkon",
+  femalePreview: "Tokoh perempuan dengan kebaya, jarik dan sanggul",
   validation: {
     nameRequired: "Masukkan nama lengkap.",
     nameInvalid: "Gunakan huruf, spasi, titik, tanda hubung atau apostrof.",

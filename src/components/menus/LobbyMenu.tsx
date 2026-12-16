@@ -160,28 +160,17 @@ export function LobbyMenu({
   }
   return (
     <main className="lobby-page custom-scroll">
-      <div className="lobby-topline">
-        <span>DHAWUH NGARSA DALEM</span>
-        <span>{t.subject}</span>
-      </div>
       <section className="lobby-hero" aria-labelledby="lobby-title">
-        <div className="lobby-hero-image" role="img" aria-label={t.preview} />
-        <div className="lobby-hero-content">
-          <span className="lobby-eyebrow">{t.subtitle}</span>
-          <h1 id="lobby-title">
-            Dhawuh
-            <br />
-            <em>Ngarsa Dalem</em>
-          </h1>
-          <p className="student-greeting" aria-live="polite">
-            {greeting ? (
-              <strong>{t.greeting(greeting)}</strong>
-            ) : (
-              <>
-                <strong>{t.welcome}</strong> {t.description}
-              </>
-            )}
-          </p>
+        <header className="lobby-brand">
+          <div className="lobby-brand-copy">
+            <img className="lobby-mark" src="/kawung.svg" alt="" />
+            <h1 id="lobby-title">
+              Dhawuh <em>Ngarsa Dalem</em>
+            </h1>
+            <p>{t.subtitle}</p>
+          </div>
+        </header>
+        <div className="lobby-setup">
           <form
             className="student-form"
             autoComplete="off"
@@ -191,10 +180,32 @@ export function LobbyMenu({
               enter("play");
             }}
           >
+            <div className="student-greeting" aria-live="polite">
+              {greeting ? (
+                <strong>{t.greeting(greeting)}</strong>
+              ) : (
+                <>
+                  <strong>{t.welcome}</strong>
+                  <span>{t.description}</span>
+                </>
+              )}
+            </div>
             <AvatarChoices value={avatar} choose={choose} />
             {validate && !avatarOK(avatar) && (
               <span role="alert">{t.validation.avatar}</span>
             )}
+            <div className="student-avatar">
+              {(["male", "female"] as const).map((id) => (
+                <img
+                  key={id}
+                  hidden={id !== avatar}
+                  src={`/illustrations/` + id + ".webp"}
+                  width={354}
+                  height={628}
+                  alt={id === "male" ? t.malePreview : t.femalePreview}
+                />
+              ))}
+            </div>
             <div className="identity-inputs">
               <label>
                 {t.nameLabel}
@@ -262,16 +273,8 @@ export function LobbyMenu({
             )}
             <div className="lobby-actions">
               <button type="submit" disabled={busy} className="lobby-primary">
-                <Play size={18} fill="currentColor" />{" "}
-                {continuing && data.entered ? t.resume : t.startAdventure}{" "}
+                <Play size={18} fill="currentColor" /> {t.startAdventure}{" "}
                 <ArrowRight size={17} />
-              </button>
-              <button
-                type="button"
-                className="lobby-text-button"
-                onClick={() => show("how-to-play")}
-              >
-                {t.help} <ArrowRight size={16} />
               </button>
             </div>
           </form>
@@ -284,6 +287,9 @@ export function LobbyMenu({
             </span>
           </div>
           <nav className="lobby-nav" aria-label={t.menu}>
+            <button type="button" onClick={() => show("how-to-play")}>
+              <span>{t.help}</span>
+            </button>
             <button onClick={() => expand(!lessons)} aria-expanded={lessons}>
               <BookOpen size={18} />
               <span>{t.lessons}</span>

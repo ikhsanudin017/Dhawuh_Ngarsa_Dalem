@@ -1,91 +1,3 @@
-/* Retain the original lobby composition and palette. */
-.lobby-page {
-  position: relative;
-  isolation: isolate;
-}
-.lobby-hero-content {
-  padding-top: calc(74px + env(safe-area-inset-top));
-  padding-bottom: max(26px, env(safe-area-inset-bottom));
-}
-.lobby-topline {
-  padding-top: env(safe-area-inset-top);
-}
-.lobby-hero .student-greeting {
-  margin: 18px 0 3px;
-  line-height: 1.45;
-  max-width: 500px;
-  min-height: 2.9em;
-  overflow-wrap: anywhere;
-}
-.student-greeting strong {
-  color: #632c22;
-}
-.student-form {
-  max-width: 488px;
-}
-.student-form .lobby-actions {
-  margin-top: 20px;
-}
-.student-choice {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-.student-choice button {
-  min-height: 46px;
-  border-color: #91654277;
-  gap: 8px;
-}
-.student-choice button.active {
-  border-color: #8b261d;
-  box-shadow: 0 1px #8b261d;
-}
-.student-choice button.active .lobby-choice-color {
-  border-color: #f9ebce;
-  outline: 1px solid #8b261d;
-}
-.identity-inputs {
-  display: grid;
-  grid-template-columns: minmax(0, 2.2fr) minmax(115px, 1fr);
-  gap: 14px;
-  margin-top: 14px;
-}
-.student-form label {
-  font:
-    700 13px/1.5 system-ui,
-    sans-serif;
-  display: block;
-  min-width: 0;
-}
-.student-form input,
-.student-form select,
-.quiz-paper .quiz-input {
-  display: block;
-  margin: 5px 0 0;
-  width: 100%;
-  min-height: 45px;
-  font:
-    400 16px/1.4 system-ui,
-    sans-serif;
-  padding: 9px 12px;
-  border-radius: 4px;
-  border: 1px solid #946f4f;
-  background: #fff9ede8;
-  color: #38231e;
-  scroll-margin-block: 60px;
-}
-.student-form input::placeholder {
-  color: #76634e;
-}
-.student-form input[aria-invalid="true"] {
-  border: 2px solid #8b261d;
-}
-.student-form [role="alert"] {
-  color: #8b261d;
-  font-size: 12px;
-}
-.student-form .import-label {
-  margin-top: 14px;
-}
 .student-panel {
   margin: auto 0 auto auto;
   max-height: 100%;
@@ -109,17 +21,6 @@
 .student-choice button:hover {
   color: #8b261d;
 }
-.lobby-progress {
-  margin-top: 19px;
-}
-.lobby-nav {
-  margin-top: 17px;
-  padding-top: 10px;
-}
-.lobby-nav button,
-.lobby-nav button:first-child {
-  min-height: 42px;
-}
 .lobby-page :focus-visible,
 .quiz-page :focus-visible,
 .lobby-settings :focus-visible {
@@ -131,7 +32,18 @@
   overflow-wrap: anywhere;
 }
 .quiz-paper .quiz-input {
+  display: block;
+  width: 100%;
+  min-height: 45px;
   margin: 5px 0 14px;
+  padding: 9px 12px;
+  border: 1px solid #946f4f;
+  border-radius: 4px;
+  background: #fff9ed;
+  color: #38231e;
+  font:
+    400 16px/1.4 system-ui,
+    sans-serif;
 }
 .question-index {
   display: flex;
@@ -167,72 +79,7 @@
     flex-direction: column;
   }
 }
-@media (min-width: 721px) and (max-width: 1050px) {
-  .lobby-hero-content {
-    width: 57%;
-    padding-inline: 4vw;
-  }
-  .lobby-hero-image {
-    background-position: right center;
-  }
-  .lobby-hero::before {
-    background: linear-gradient(
-      90deg,
-      #f8e6c5 3%,
-      #f8e6c5cd 48%,
-      transparent 72%
-    );
-  }
-  .student-form .lobby-actions {
-    gap: 12px;
-  }
-}
 @media (max-width: 720px) {
-  .lobby-hero,
-  .lobby-hero-content {
-    min-height: 100svh;
-  }
-  .lobby-hero-image {
-    background-size: auto clamp(232px, 33svh, 345px);
-    background-position: right top 20px;
-  }
-  .lobby-hero::before {
-    background: linear-gradient(
-      180deg,
-      transparent calc(clamp(232px, 33svh, 345px) - 64px),
-      #f6ead5 clamp(232px, 33svh, 345px)
-    );
-  }
-  .lobby-hero-content {
-    padding: calc(clamp(232px, 33svh, 345px) + 1px) 5.5vw 24px;
-    justify-content: flex-start;
-  }
-  .lobby-hero .student-greeting {
-    margin-top: 12px;
-  }
-  .student-form .lobby-actions {
-    gap: 12px;
-    margin-top: 16px;
-  }
-  .student-form .lobby-primary {
-    padding: 12px 15px;
-    gap: 7px;
-    font-size: 14px;
-  }
-  .identity-inputs {
-    gap: 10px;
-    grid-template-columns: minmax(0, 1fr) 108px;
-  }
-  .student-form input {
-    padding-inline: 8px;
-  }
-  .lobby-progress {
-    margin-top: 14px;
-  }
-  .lobby-nav {
-    margin-top: 12px;
-    gap: 0 16px;
-  }
   .quiz-score-breakdown {
     gap: 5px;
   }
@@ -247,29 +94,7 @@
     padding: 18px 12px;
   }
 }
-@media (max-width: 390px) {
-  .identity-inputs {
-    grid-template-columns: 1fr;
-    gap: 7px;
-  }
-}
 @media (max-height: 540px) and (orientation: landscape) {
-  .lobby-hero-content {
-    padding-left: max(28px, env(safe-area-inset-left));
-  }
-  .lobby-hero-image {
-    background-position: right top;
-    background-size: auto 100%;
-    background-color: #f6e6c5;
-  }
-  .lobby-hero::before {
-    background: linear-gradient(
-      90deg,
-      #f8e6c5 7%,
-      #f8e6c5ee 45%,
-      transparent 74%
-    );
-  }
   .lobby-settings,
   .quiz-page {
     padding-inline: max(
@@ -282,61 +107,14 @@
     flex-direction: row;
   }
 }
-@media (max-width: 720px) and (orientation: landscape) {
-  .lobby-hero-content {
-    padding-top: 70px;
-    width: 64%;
-  }
-  .lobby-hero::before {
-    background: linear-gradient(90deg, #f8e6c5 25%, #f8e6c5e8 60%, transparent);
-  }
-}
-
 .quiz-result-page {
   align-items: flex-start;
 }
 .lobby-more-links button,
-.lobby-text-button,
 .graphics-modes button {
   min-height: 44px;
 }
-@media (min-width: 721px) and (max-width: 1100px) and (orientation: portrait) {
-  .lobby-hero {
-    display: block;
-  }
-  .lobby-hero-image {
-    background-color: #f6ead5;
-    background-position: right 12px;
-    background-size: auto min(48svh, 540px);
-  }
-  .lobby-hero::before {
-    background: linear-gradient(
-      transparent calc(min(48svh, 540px) - 80px),
-      #f6ead5 min(48svh, 540px)
-    );
-  }
-  .lobby-hero-content {
-    width: 100%;
-    justify-content: flex-start;
-    padding: min(48svh, 540px) 8vw 30px;
-  }
-  .student-form,
-  .lobby-hero .student-greeting {
-    max-width: 590px;
-  }
-}
-@media (max-height: 550px) and (orientation: portrait) {
-  .lobby-hero-content {
-    padding-top: 235px;
-  }
-}
 @media (max-width: 450px) {
-  .student-form .lobby-actions {
-    gap: 6px 12px;
-  }
-  .student-form .lobby-text-button {
-    font-size: 13px;
-  }
   .quiz-result-paper .quiz-score-breakdown > div {
     padding-inline: 1px;
   }
@@ -344,11 +122,5 @@
 @media (max-width: 760px) {
   .adventure .progress button {
     min-height: 44px;
-  }
-}
-
-@media (max-width: 720px), (max-width: 1100px) and (orientation: portrait) {
-  .lobby-topline {
-    background: #f6e6c5;
   }
 }

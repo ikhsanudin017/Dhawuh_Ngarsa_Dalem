@@ -114,14 +114,17 @@ try {
     1,
   );
   assert.equal(await p.locator(".student-choice button").count(), 2);
+  const preview = p.locator(".student-avatar img:visible");
+  assert.equal(await preview.getAttribute("src"), "/illustrations/male.webp");
+  await btn("Perempuan");
+  assert.equal(await preview.getAttribute("src"), "/illustrations/female.webp");
+  await btn("Laki-laki");
   const fields = await p
     .locator(
-      ".student-choice,#student-name,#student-class,.student-form .lobby-primary",
+      ".student-choice,.student-avatar,#student-name,#student-class,.student-form .lobby-primary",
     )
     .evaluateAll((list) => list.map((e) => e.getBoundingClientRect().top));
-  assert(
-    fields[0] < fields[1] && fields[1] <= fields[2] && fields[2] < fields[3],
-  );
+  assert(fields.every((top, i) => i === 0 || fields[i - 1] < top));
   assert(
     (await p.locator(".student-greeting").innerText()).includes(
       "Sugeng Rawuh!",

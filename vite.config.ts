@@ -19,7 +19,7 @@ function runtimeAssets(): Plugin {
     generateBundle() {
       for (const fileName of filenames("public")) {
         if (
-          !/^(audio\/gamelan-web\.ogg$|models\/(characters|environments)\/|images\/lobby-kraton\.webp$|illustrations\/(male|female)\.webp$|kredit\.txt$|THIRD_PARTY\.txt$)/.test(
+          !/^(audio\/gamelan-web\.ogg$|models\/(characters|environments)\/|images\/lobby-kraton\.webp$|illustrations\/(male|female)\.webp$|(?:favicon|kawung)\.svg$|kredit\.txt$|THIRD_PARTY\.txt$)/.test(
             fileName,
           )
         )
@@ -39,6 +39,7 @@ function runtimeAssets(): Plugin {
         js: "text/javascript",
         css: "text/css",
         html: "text/html",
+        svg: "image/svg+xml",
         txt: "text/plain",
       };
       const allowed = new Set(filenames(dir).map((f) => "/" + f));
