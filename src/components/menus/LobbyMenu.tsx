@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { ArrowRight, BookOpen, Check, ClipboardList, Play, Trash2, UsersRound, X } from "lucide-react";
 import { MATERIAL_CARDS } from "../../data/materials";
 import { useGameStore, register, switchStudent, deleteStudent, show, openCard, set, update, type Avatar } from "../../store/useGameStore";
@@ -16,7 +16,7 @@ export function AvatarChoices({ value, choose }: { value: Avatar; choose: (a: Av
   </div>;
 }
 
-export function LobbyMenu({ onStartJourney, busy }: { onStartJourney: () => void; busy: boolean }) {
+export function LobbyMenu({ onStartJourney, busy, languageSwitcher }: { onStartJourney: () => void; busy: boolean; languageSwitcher?: ReactNode }) {
   const { data, student, profiles, language } = useGameStore();
   const t = onboarding(language);
   const [name, setName] = useState(student?.name ?? "");
@@ -66,6 +66,7 @@ export function LobbyMenu({ onStartJourney, busy }: { onStartJourney: () => void
   return <main className="lobby-page custom-scroll">
     <section className="lobby-hero" aria-labelledby="lobby-title">
       <div className="lobby-frame" aria-hidden="true"><i/><i/><i/><i/></div>
+      {languageSwitcher}
       <button className="lobby-help" type="button" onClick={() => show("how-to-play")}>ⓘ {t.help}</button>
       <header className="lobby-brand">
         <img src="/kawung.svg" alt="" />

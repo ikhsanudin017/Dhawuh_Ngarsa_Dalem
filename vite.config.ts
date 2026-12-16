@@ -19,7 +19,7 @@ function runtimeAssets(): Plugin {
     generateBundle() {
       for (const fileName of filenames("public")) {
         if (
-          !/^(audio\/gamelan-web\.ogg$|models\/(characters|environments)\/|images\/lobby-kraton\.webp$|illustrations\/(male|female)\.webp$|(?:favicon|kawung)\.svg$|kredit\.txt$|THIRD_PARTY\.txt$)/.test(
+          !/^(audio\/gamelan-web\.ogg$|models\/(characters|environments)\/|images\/(?:lobby-kraton\.webp|lobby-entrance\.png)$|illustrations\/(male|female)\.webp$|(?:favicon|kawung)\.svg$|kredit\.txt$|THIRD_PARTY\.txt$)/.test(
             fileName,
           )
         )

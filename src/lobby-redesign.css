@@ -33,7 +33,7 @@
 @media(max-width:650px){.lobby-hero{padding-top:73px}.lobby-help{top:25px;right:55px;padding:8px 11px;font-size:11px}.lobby-brand h1{font-size:clamp(32px,9vw,54px)}.lobby-brand img{display:none}.lobby-character-art{height:clamp(155px,29vh,240px)}.lobby-character-grid{gap:8px}.lobby-character-label{min-width:0;width:100%;font-size:12px}.lobby-lesson-list{grid-template-columns:1fr}.lobby-frame i{width:24px;height:24px}}
 @media(max-height:690px) and (min-width:651px){.lobby-hero{padding-top:24px}.lobby-brand img{display:none}.lobby-brand h1{font-size:clamp(34px,4.5vw,58px)}.lobby-hero .student-form{margin-top:12px}.lobby-character-art{height:clamp(145px,30vh,220px)}.lobby-name-label{margin-top:8px}}
 .language-switcher{position:fixed;top:16px;right:16px;z-index:1001;display:flex;align-items:center;gap:7px;max-width:190px;padding:5px 9px;border:1px solid #c9a560;border-radius:999px;background:#3b2721f0;color:#fff1d3;box-shadow:0 2px 8px #1c100e77;font:700 12px system-ui,sans-serif}
-.language-switcher.on-lobby{left:78px;right:auto;top:27px}
+.language-switcher.on-lobby{position:absolute;left:78px;right:auto;top:27px;background:#3e2723c9;box-shadow:0 0 0 3px #3e272377,0 2px 8px #1c100e77}
 .language-switcher.in-game{top:85px}
 .language-switcher select{appearance:none;-webkit-appearance:none;max-width:128px;min-height:28px;padding:0;border:0;outline:0;box-shadow:none;background:transparent;color:inherit;font:inherit;cursor:pointer}
 .language-switcher:after{content:"";width:7px;height:7px;flex:none;margin:0 3px 3px 0;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);pointer-events:none}

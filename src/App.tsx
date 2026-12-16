@@ -273,6 +273,14 @@ export default function App() {
 
   const playing =
     active && page === "play" && ready && !error && !transitioning;
+  const languageSwitcher = !transitioning && (!active || ready || error) ? (
+    <label className={`language-switcher ${page === "lobby" ? "on-lobby" : page === "play" ? "in-game" : ""}`}>
+      <span>{language === "en" ? "Language" : language === "jv" ? "Basa" : "Bahasa"}</span>
+      <select aria-label="Language / Bahasa" value={language} onChange={(e) => setLanguage(e.target.value as typeof language)}>
+        {languages.map((option) => <option value={option.code} key={option.code}>{option.label}</option>)}
+      </select>
+    </label>
+  ) : null;
   useControls(playing);
   useEffect(() => {
     if (!notice) return;
@@ -294,14 +302,7 @@ export default function App() {
   }, [musicEnabled]);
   return (
     <>
-      {!transitioning && (!active || ready || error) && (
-        <label className={`language-switcher ${page === "lobby" ? "on-lobby" : page === "play" ? "in-game" : ""}`}>
-          <span>{language === "en" ? "Language" : language === "jv" ? "Basa" : "Bahasa"}</span>
-          <select aria-label="Language / Bahasa" value={language} onChange={(e) => setLanguage(e.target.value as typeof language)}>
-            {languages.map((option) => <option value={option.code} key={option.code}>{option.label}</option>)}
-          </select>
-        </label>
-      )}
+      {page !== "lobby" && languageSwitcher}
       {!active && (
         <div
           hidden={page !== "lobby" || !!error}
@@ -314,6 +315,7 @@ export default function App() {
             key={student?.id ?? "guest"}
             busy={transitioning}
             onStartJourney={startJourney}
+            languageSwitcher={page === "lobby" ? languageSwitcher : null}
           />
         </div>
       )}
